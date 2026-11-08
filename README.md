@@ -9,6 +9,7 @@
 - `index.html`: 公式紹介、ゲームホームへの導線、既存プライバシーポリシーへのリンク、AdSense確認コードの挿入箇所。
 - `style.css`: ルートのトップページ専用スタイル。外部フォント・JavaScript・フレームワークは不要。
 - `.nojekyll`: 静的ファイルをそのまま配信。
+- `ads.txt`: 既知のパブリッシャーIDを使ったGoogle AdSenseの認定販売者情報。
 
 ゲーム一覧・検索・TOP5は既存の https://asobeatapps-ops.github.io/gamehome/ で提供します。ゲームのデータ・アプリコード・公開URL・広告配置・Cloudflare設定は変更しません。トップページには自動転送やiframeを使わず、本文と通常のリンクを置いています。
 
@@ -32,12 +33,12 @@ curl -I https://asobeatapps-ops.github.io/gamehome/privacy.html
 
 ## AdSense所有権確認コード
 
-発行済みコード・パブリッシャーIDはこの実装に含めていません。架空のIDを登録しないでください。
+`index.html` の `<head>` に、パブリッシャーID `ca-pub-3935348557592966` の確認用スクリプトを1回設置済みです。ゲームホームにも同じコードを設置しています。重複追加しないでください。
 
 1. AdSense管理画面で登録サイト `https://asobeatapps-ops.github.io/` の所有権確認方法を確認します。
 2. HTMLのコードまたはメタタグによる確認を選んだ場合、発行されたコードを `index.html` の `<head>` 内にある `ADSENSE_VERIFICATION_START` / `ADSENSE_VERIFICATION_END` の**コメントの直後、コメントの外側**に、そのまま追加します。既存の広告配置は変更しません。
 3. Pagesを再公開し、公開ルートの「ページのソース」でコードが確認できることを確かめてから、AdSense管理画面で確認します。JavaScriptで後から挿入する実装は不要です。
-4. AdSense管理画面で `ads.txt` 方式や追加対応を指定された場合は、その指示に従って、発行された正しい内容をルートの `ads.txt` に設置します。このリポジトリには空や仮の `ads.txt` は置いていません。
+4. `ads.txt` はこのリポジトリ直下で管理し、https://asobeatapps-ops.github.io/ads.txt で公開します。内容は `google.com, pub-3935348557592966, DIRECT, f08c47fec0942fa0` です。Googleの[公式形式](https://support.google.com/adsense/answer/7532444?hl=ja)に、設置済みコードと同じパブリッシャーIDを使用しています。AdSense管理画面の認識状態は別途確認してください。
 
 確認用スクリプトを採用する場合は、実際の広告・Cookie等の動作に合わせてポリシーや必要な同意管理も確認してください。確認コード設置、所有権確認、審査への提出、審査合格は別の段階です。ページ公開は審査合格を保証しません。
 
