@@ -54,3 +54,9 @@ python3 -m http.server 8000 --directory /tmp/asobeat-preview
 ```
 
 http://localhost:8000/ を開きます。ローカルの一覧・検索・APIモック検証と、本番公開後のHTTP/CORS・AdSenseの確認は区別してください。
+
+## 作品紹介（2026-12-01）
+
+`index.html` の `GAME_INTRO_START` / `GAME_INTRO_END` の間に、代表作品の紹介・遊び方ページへのリンク・遊びの選び方・運営情報を静的HTMLで掲載しています。追加スタイルは `content.css` です。
+
+紹介の元データと生成スクリプトは `asobeatapps-ops/gamehome` の `data/guides.json` と `scripts/build-guides.py` にあります。両リポジトリを用意して `python3 scripts/build-guides.py --root-site <このリポジトリへのパス>` で再生成できます。ユーザーサイトの公開URL・既存のAdSenseコード・`ads.txt` は変更していません。
