@@ -36,5 +36,7 @@ export class Sound{
  tone(freq,time=.12,volume=.14,delay=0,type='triangle'){if(this.ctx)this.note(freq,time,volume,this.ctx.currentTime+delay,type);}
  tap(){this.tone(880,.045,.16,0,'square');this.tone(1318,.065,.1,.045,'square');}
  action(){[64,67,69,76].forEach((n,i)=>this.tone(midi(n),.1,.18,i*.065,'square'));}
- finish(){[72,76,79,84].forEach((n,i)=>this.tone(midi(n),.25,.22,i*.1,'square'));this.tone(midi(48),.5,.2,0,'triangle');}
+ finish(effect){
+  const fanfare=effect==='concert'?[67,72,74,76,72,79]:[72,76,79,84];
+  fanfare.forEach((n,i)=>this.tone(midi(n),.25,.22,i*.1,'square'));this.tone(midi(48),.5,.2,0,'triangle');}
 }

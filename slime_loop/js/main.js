@@ -1,8 +1,8 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.3';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.3';
-import {Adventure} from './engine.js?v=1.0.3';
-import {Scene} from './scene.js?v=1.0.2';
-import {Sound} from './audio.js?v=1.0.0';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.4';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.4';
+import {Adventure} from './engine.js?v=1.0.4';
+import {Scene} from './scene.js?v=1.0.4';
+import {Sound} from './audio.js?v=1.0.4';
 
 const $=id=>document.getElementById(id);
 const screens=['title','battle','resolve','result','collection'];
@@ -42,7 +42,7 @@ function showResult(result){
  $('resultCommand').textContent=choice.word?`あなたが選んだのは「${choice.word}」`:choice.letter===null?'前の行動の結果から再開しました。':`入力した文字は「${choice.letter}」`;
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
- show('result');sound.finish();
+ show('result');sound.finish(e.effect);
  if(result.complete&&!game.record.completeShown){game.record.completeShown=true;save();openDialog($('completeDialog'));}
 }
 function renderCollection(){

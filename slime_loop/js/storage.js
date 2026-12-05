@@ -1,10 +1,11 @@
-import {ENDINGS, BY_ID} from './endings.js?v=1.0.3';
+import {ENDINGS, BY_ID} from './endings.js?v=1.0.4';
 export const STORAGE_KEY='asobeat_slime_loop_v1';
 export function cleanRecord(raw) {
  const data=raw && typeof raw==='object' ? raw : {};
  const result={version:1,seen:Array.isArray(data.seen)?[...new Set(data.seen.filter(id=>Object.hasOwn(BY_ID,id)))]:[],
   attempts:Number.isSafeInteger(data.attempts)&&data.attempts>=0?Math.min(data.attempts,1000000):0,
-  muted:typeof data.muted==='boolean'?data.muted:false,completeShown:data.completeShown===true,pending:null};
+  muted:typeof data.muted==='boolean'?data.muted:false,completeShown:false,pending:null};
+ result.completeShown=data.completeShown===true&&result.seen.length===ENDINGS.length;
  if(data.pending&&Object.hasOwn(BY_ID,data.pending.id)&&result.seen.includes(data.pending.id)&&result.attempts>0){result.pending={id:data.pending.id,fresh:data.pending.fresh===true,complete:data.pending.complete===true&&result.seen.length===ENDINGS.length};}
  return result;
 }
