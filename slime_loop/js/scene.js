@@ -3,6 +3,8 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const ink='#172c37';
+const kanjiColors={lift:'#ebca87',spread:'#ded8a6',water:'#93d7e5',dash:'#f2c290',
+ glow:'#ffe2a0',shield:'#b4dcc2',link:'#c3c4f0',reveal:'#f5bdad'};
 export class Scene {
  constructor(canvas,{createSurface,art={}}={}){
   this.canvas=canvas;
@@ -15,7 +17,10 @@ export class Scene {
   this.reduced=false;this.sprites=new Map();this.background=null;
  }
 
- set(phase,effect='',progress=0){this.phase=phase;this.effect=effect;this.progress=progress;}
+ set(phase,effect='',progress=0){
+  this.phase=phase;this.effect=effect;this.progress=progress;
+  this.kanjiEffect=effect.startsWith('kanji:')?effect.split(':').slice(1):null;
+ }
  resize(){
   if(!this.ctx)return;
   const box=this.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -144,6 +149,45 @@ export class Scene {
    }
   }
  }
+ kanjiProps(kind,glyph,x,y,u,p,t){
+  const c=this.ctx;
+  const center=this.w*.5,crest=Math.min(y-20*u,Math.max(24*u,y-(65+p*49)*u));
+  const tone=kanjiColors[kind];
+  c.save();
+  c.globalAlpha=Math.min(1,p*4);
+  if(kind==='water'){
+   for(let i=0;i<4;i++){
+    const yy=y+(i-1)*9*u;
+    c.beginPath();c.moveTo(this.w*.12,yy);
+    for(let j=1;j<=12;j++)c.lineTo(this.w*(.12+.76*j/12),yy+Math.sin(j*1.4+t*4+i)*4*u*p);
+    c.strokeStyle=tone;c.lineWidth=2*u;c.stroke();
+   }
+  }else if(kind==='shield'){
+   c.beginPath();c.ellipse(center,y-12*u,111*u*p,75*u*p,0,Math.PI,0);
+   c.fillStyle='#8bd2b33d';c.fill();c.strokeStyle=tone;c.lineWidth=3*u;c.stroke();
+  }else if(kind==='link'){
+   for(let i=-4;i<=4;i++){
+    const xx=center+i*20*u*p;
+    this.round(xx-10*u,y-3*u-Math.cos(i*.37)*20*u,20*u,10*u,3*u,tone,ink,2*u);
+   }
+  }else if(kind==='spread'){
+   this.round(center-84*u*p,y-31*u,168*u*p,32*u,5*u,tone,ink,3*u);
+   this.line([[center,y-28*u],[center,y-3*u]],'#685d55',2*u);
+  }else if(kind==='lift'){
+   this.line([[x,crest],[x,y]],tone,3*u);
+  }else if(kind==='dash'){
+   for(let i=0;i<6;i++)this.line([[x-40*u,y-(8+i*8)*u],[x-68*u*p-42*u,y-(8+i*8)*u]],tone,2*u);
+  }else{
+   for(let i=0;i<7;i++){
+    const angle=i*.9;
+    this.star(x+Math.cos(angle)*47*u*p,crest+Math.sin(angle)*31*u*p,4*u,tone);
+   }
+  }
+  this.round(x-18*u,crest-16*u,36*u,32*u,5*u,'#1d3443',tone,2*u);
+  c.font=`700 ${18*u}px RpgDot, sans-serif`;
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=tone;c.fillText(glyph,x,crest+1*u);
+  c.restore();
+ }
  draw(time){
  if(!this.ctx||!this.w||!this.h)return;const c=this.ctx,w=this.w,h=this.h,u=Math.min(w/420,h/230,1.4),effect=this.effect;
  const p=this.phase==='resolve'?(this.reduced?1:smooth(this.progress)):this.phase==='result'?1:0;
@@ -176,6 +220,14 @@ export class Scene {
   ss*=1+.26*p;
   sy-=Math.sin(Math.PI*p)*20*u;
  }
+ if(this.kanjiEffect&&p){
+  const [kind,glyph]=this.kanjiEffect;
+  if(kind==='dash'){hx+=p*w*.09;hy-=Math.abs(Math.sin(p*18))*8*u*(1-p);sx+=w*.12*p;}
+  if(kind==='water'){sx-=w*.13*p;rot=Math.sin(p*9)*.15;sy-=Math.sin(Math.PI*p)*9*u;}
+  if(kind==='lift'){if(glyph==='担')hy-=45*u*p;else sy-=Math.sin(Math.PI*p)*12*u;}
+  if(kind==='link'||kind==='shield'){hx+=w*.13*p;sx-=w*.13*p;}
+  if(kind==='spread')rot=Math.sin(p*8)*.2;
+ }
  if(effect==='peace'&&p)mood='soft';
  if(effect==='hammer'&&p){hero.noSword=true;sx=hx+63*u;sy=ground-110*u;ss=u*.5;rot=Math.sin(p*7)*.25;this.line([[hx+35*u,ground-35*u],[sx,sy+3*u]],'#b79667',10*u);}
  this.hero(hx,hy,hs,hero);
@@ -198,6 +250,11 @@ export class Scene {
  if(effect==='break'&&p){this.rect(hx+35*u,hy-48*u,7*u,18*u,'#bb9a5f');}
  if(effect==='lower'&&p){c.save();c.translate(sx,sy);c.scale(u*(1+p*.3),u*mix(1,.14,p));this.slime(0,0,1,'soft');c.restore();}
  else this.slime(sx,sy,ss,mood,rot);
+ if(this.kanjiEffect&&p){
+  const [kind,glyph]=this.kanjiEffect;
+  const x=['link','shield','spread'].includes(kind)?w*.5:kind==='water'?sx:hx+27*u;
+  this.kanjiProps(kind,glyph,x,ground,u,p,t);
+ }
  if(effect==='concert'&&p)this.concertProps(sx,sy,u,p,t);
  if(effect==='tempura'&&p)this.fryingPan(w*.5,ground+19*u,u,p);
  if(effect==='level-up'&&p){

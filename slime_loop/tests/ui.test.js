@@ -24,29 +24,30 @@ function fixture({bundled=false}={}){
 }
 test('title, IME entry, skip, result, retry and collection stay connected',()=>{
  const f=fixture(),e=f.ids;assert(!e.titleScreen.hidden);assert(e.battleScreen.hidden);e.startGame.fire('click');assert(!e.battleScreen.hidden);assert(e.executeCommand.disabled);
- e.letterInput.fire('compositionstart');e.letterInput.value='に';e.letterInput.fire('input');e.executeCommand.fire('click');assert(e.resolveScreen.hidden);
- e.letterInput.fire('compositionend');assert(!e.executeCommand.disabled);e.commandForm.fire('submit');assert(e.resolveScreen.hidden);assert.equal(e.turnCount.textContent,'経過 0刻');e.executeCommand.fire('click');assert.equal(e.turnCount.textContent,'経過 1刻');assert(!e.resolveScreen.hidden);assert.equal(e.chosenWord.textContent,'にげる');
- e.skipAnimation.fire('click');assert(!e.resultScreen.hidden);assert.equal(e.headerCount.textContent,'1 / 17');e.skipAnimation.fire('click');assert.equal(JSON.parse(f.store.raw).attempts,1);
+ e.letterInput.value='に';e.letterInput.fire('input');assert(e.executeCommand.disabled);
+ e.letterInput.fire('compositionstart');e.letterInput.value='逃';e.letterInput.fire('input');e.executeCommand.fire('click');assert(e.resolveScreen.hidden);
+ e.letterInput.fire('compositionend');assert(!e.executeCommand.disabled);e.commandForm.fire('submit');assert(e.resolveScreen.hidden);assert.equal(e.turnCount.textContent,'経過 0刻');e.executeCommand.fire('click');assert.equal(e.turnCount.textContent,'経過 1刻');assert(!e.resolveScreen.hidden);assert.equal(e.chosenWord.textContent,'逃げる');
+ e.skipAnimation.fire('click');assert(!e.resultScreen.hidden);assert.equal(e.headerCount.textContent,'1 / 37');e.skipAnimation.fire('click');assert.equal(JSON.parse(f.store.raw).attempts,1);
  e.shareX.fire('click');assert.equal(f.opened.length,1);assert(f.opened[0][0].startsWith('https://x.com/intent/post?'));
- e.resultCollection.fire('click');assert.equal(e.endingGrid.children.length,17);e.openCollection.fire('click');e.collectionBack.fire('click');assert(!e.resultScreen.hidden);
+ e.resultCollection.fire('click');assert.equal(e.endingGrid.children.length,37);e.openCollection.fire('click');e.collectionBack.fire('click');assert(!e.resultScreen.hidden);
  e.tryAgain.fire('click');assert.equal(e.letterInput.value,'');assert(!e.battleScreen.hidden);
 });
 test('automatic animation completion, saved discoveries and reset confirmation work together',()=>{
- const f=fixture(),e=f.ids;e.startGame.fire('click');e.letterInput.value='し';e.letterInput.fire('input');e.executeCommand.fire('click');for(let i=0;i<45;i++)f.advance();assert(!e.resultScreen.hidden);assert.equal(e.endingTitle.textContent,BY_ID.forest.title);
- e.resultCollection.fire('click');e.openReset.fire('click');assert(e.resetDialog.open);e.cancelReset.fire('click');assert(!e.resetDialog.open);assert.equal(e.headerCount.textContent,'1 / 17');e.openReset.fire('click');e.confirmReset.fire('click');assert.equal(e.headerCount.textContent,'0 / 17');assert.equal(JSON.parse(f.store.raw).attempts,0);e.collectionBack.fire('click');assert(!e.titleScreen.hidden);
+ const f=fixture(),e=f.ids;e.startGame.fire('click');e.letterInput.value='茂';e.letterInput.fire('input');e.executeCommand.fire('click');for(let i=0;i<45;i++)f.advance();assert(!e.resultScreen.hidden);assert.equal(e.endingTitle.textContent,BY_ID.forest.title);
+ e.resultCollection.fire('click');e.openReset.fire('click');assert(e.resetDialog.open);e.cancelReset.fire('click');assert(!e.resetDialog.open);assert.equal(e.headerCount.textContent,'1 / 37');e.openReset.fire('click');e.confirmReset.fire('click');assert.equal(e.headerCount.textContent,'0 / 37');assert.equal(JSON.parse(f.store.raw).attempts,0);e.collectionBack.fire('click');assert(!e.titleScreen.hidden);
 });
 
 test('all endings trigger the completion celebration once, and the bundled game works without Canvas',()=>{
  const f=fixture({bundled:true}),e=f.ids;assert(!e.sceneFallback.hidden);
  for(const ending of ENDINGS){e.startGame.fire('click');e.letterInput.value=ending.letter||'漢';e.letterInput.fire('input');e.executeCommand.fire('click');e.skipAnimation.fire('click');}
- assert.equal(e.headerCount.textContent,'17 / 17');assert(e.completeDialog.open);assert(JSON.parse(f.store.raw).completeShown);
+ assert.equal(e.headerCount.textContent,'37 / 37');assert(e.completeDialog.open);assert(JSON.parse(f.store.raw).completeShown);
  e.closeComplete.fire('click');assert(!e.completeDialog.open);assert(!e.collectionScreen.hidden);e.collectionBack.fire('click');assert(!e.resultScreen.hidden);
- e.tryAgain.fire('click');e.letterInput.value='に';e.executeCommand.fire('click');e.skipAnimation.fire('click');assert(!e.completeDialog.open);assert.equal(e.headerCount.textContent,'17 / 17');
+ e.tryAgain.fire('click');e.letterInput.value='逃';e.executeCommand.fire('click');e.skipAnimation.fire('click');assert(!e.completeDialog.open);assert.equal(e.headerCount.textContent,'37 / 37');
 });
 
 test('100 consecutive battles preserve a single clock increment and do not add UI listeners',()=>{
  const f=fixture(),e=f.ids,before=Object.values(e).reduce((n,el)=>n+Object.values(el.events).reduce((sum,arr)=>sum+arr.length,0),0);
- for(let i=0;i<100;i++){e.startGame.fire('click');e.letterInput.value=i%2?'に':'な';e.letterInput.fire('input');e.executeCommand.fire('click');e.executeCommand.fire('click');e.skipAnimation.fire('click');e.skipAnimation.fire('click');}
+ for(let i=0;i<100;i++){e.startGame.fire('click');e.letterInput.value=i%2?'逃':'投';e.letterInput.fire('input');e.executeCommand.fire('click');e.executeCommand.fire('click');e.skipAnimation.fire('click');e.skipAnimation.fire('click');}
  const record=JSON.parse(f.store.raw);assert.equal(record.attempts,100);assert.equal(record.seen.length,2);assert.equal(e.turnCount.textContent,'経過 100刻');assert.equal(record.pending,null);
  const after=Object.values(e).reduce((n,el)=>n+Object.values(el.events).reduce((sum,arr)=>sum+arr.length,0),0);assert.equal(after,before);
 });

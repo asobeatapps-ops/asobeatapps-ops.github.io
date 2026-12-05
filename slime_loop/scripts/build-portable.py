@@ -30,6 +30,6 @@ privacy=(root/'privacy.html').read_text().replace('href="index.html"','href="ス
 privacy=re.sub(r'<link rel="stylesheet" href="style.css[^\"]*">','<style>\n'+css+'\n</style>',privacy)
 (out/'privacy.html').write_text(privacy)
 (out/'font-license.txt').write_text(license_text)
-(out/'遊び方.txt').write_text('スライムが現れた\n\n「スライムが現れた.html」をブラウザで開いてください。\n「たたかう」→「〇げる」に一文字入力→「実行」。見つけた結末は図鑑で振り返れます。\n初回は音ありです。最初の操作から再生し、右上のボタンで音を切り替えられます。\n\n端末やブラウザによってはローカルファイルの実行・記録の保存が制限されます。公開版をご利用ください。\nhttps://asobeatapps-ops.github.io/slime_loop/\n\n共有は投稿画面を開く操作です。自動投稿しません。\n')
+(out/'遊び方.txt').write_text('スライムが現れた\n\n「スライムが現れた.html」をブラウザで開いてください。\n「たたかう」→「〇げる」に漢字一文字を入力→「実行」。見つけた結末は図鑑で振り返れます。\n初回は音ありです。最初の操作から再生し、右上のボタンで音を切り替えられます。\n\n端末やブラウザによってはローカルファイルの実行・記録の保存が制限されます。公開版をご利用ください。\nhttps://asobeatapps-ops.github.io/slime_loop/\n\n共有は投稿画面を開く操作です。自動投稿しません。\n')
 (root/'qa/portable-script.js').write_text(script)
 print('Built single-file game and privacy page in portable/.')

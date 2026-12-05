@@ -1,7 +1,7 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.4';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.4';
-import {Adventure} from './engine.js?v=1.0.4';
-import {Scene} from './scene.js?v=1.0.4';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.5';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.5';
+import {Adventure} from './engine.js?v=1.0.5';
+import {Scene} from './scene.js?v=1.0.5';
 import {Sound} from './audio.js?v=1.0.4';
 
 const $=id=>document.getElementById(id);
@@ -61,7 +61,7 @@ function renderCollection(){
  });
 }
 function shareCollection(){
- const count=game.record.seen.length,text=count===ENDINGS.length?`『スライムが現れた』で全${ENDINGS.length}の結末を発見！\n一文字ぶんの冒険、ぜんぶ見届けました。\n#スライムが現れた #ASOBEAT`:`『スライムが現れた』で${count} / ${ENDINGS.length}の結末を発見！\n「〇げる」に一文字。次は何を入れてみる？\n#スライムが現れた #ASOBEAT`;
+ const count=game.record.seen.length,text=count===ENDINGS.length?`『スライムが現れた』で全${ENDINGS.length}の結末を発見！\n一文字ぶんの冒険、ぜんぶ見届けました。\n#スライムが現れた #ASOBEAT`:`『スライムが現れた』で${count} / ${ENDINGS.length}の結末を発見！\n「〇げる」に漢字一文字。次は何を入れてみる？\n#スライムが現れた #ASOBEAT`;
  share(text);
 }
 function share(text){
