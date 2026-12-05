@@ -15,15 +15,16 @@ globalThis.window={devicePixelRatio:1};
 const art=Object.fromEntries(await Promise.all(['hero','slime','vest'].map(async name=>[name,await loadImage(path.join(root,'assets',name+'.webp'))])));
 function surface(width,height){const canvas=createCanvas(width,height);canvas.getBoundingClientRect=()=>({width,height});const scene=new Scene(canvas,{createSurface:createCanvas,art});scene.resize();scene.reduced=false;return {canvas,scene};}
 const {canvas,scene}=surface(1200,630);scene.hero=()=>{};scene.set('title');scene.draw(0);
-const c=canvas.getContext('2d'),gradient=c.createLinearGradient(0,0,760,0);gradient.addColorStop(0,'#111e2a');gradient.addColorStop(.75,'#111e2af5');gradient.addColorStop(1,'#111e2a00');c.fillStyle=gradient;c.fillRect(0,0,800,630);
+const c=canvas.getContext('2d');c.resetTransform();
+const gradient=c.createLinearGradient(0,0,760,0);gradient.addColorStop(0,'#111e2a');gradient.addColorStop(.75,'#111e2af5');gradient.addColorStop(1,'#111e2a00');c.fillStyle=gradient;c.fillRect(0,0,800,630);
 c.textBaseline='top';c.textAlign='left';
 c.font='700 23px cover-jp';c.fillStyle='#bfd8c4';c.fillText('アソビートの一文字アドベンチャー',60,42);
 c.font='900 82px cover-jp';c.fillStyle='#edf1df';c.fillText('スライムが',54,122);c.fillText('現れた',54,219);
 c.fillStyle='#ccf28a';c.font='900 88px cover-jp';c.fillText('〇げる',57,352);
 c.font='700 26px cover-jp';c.fillStyle='#d6e5cf';c.fillText('一文字で、運命が変わる。',62,493);
-c.font='700 21px cover-jp';c.fillStyle='#b3c8b7';c.fillText('21の予想外の結末を探そう。',64,545);
+c.font='700 21px cover-jp';c.fillStyle='#b3c8b7';c.fillText(ENDINGS.length+'の予想外の結末を探そう。',64,545);
 fs.writeFileSync(path.join(root,'assets/ogp.png'),canvas.toBuffer('image/png'));
-const cols=3,cw=390,ch=310,sheet=createCanvas(cw*cols,ch*7),ctx=sheet.getContext('2d');ctx.fillStyle='#101d29';ctx.fillRect(0,0,sheet.width,sheet.height);
+const cols=3,cw=390,ch=310,sheet=createCanvas(cw*cols,ch*Math.ceil(ENDINGS.length/cols)),ctx=sheet.getContext('2d');ctx.fillStyle='#101d29';ctx.fillRect(0,0,sheet.width,sheet.height);
 let frames=0;
 for(const [index,e] of ENDINGS.entries()){
  for(const [w,h] of [[320,225],[390,270],[960,380]]){

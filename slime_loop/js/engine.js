@@ -1,12 +1,12 @@
-import {parseLetter,BY_ID} from './endings.js?v=1.0.1';
-import {discover} from './storage.js?v=1.0.1';
+import {parseLetter,BY_ID} from './endings.js?v=1.0.3';
+import {discover} from './storage.js?v=1.0.3';
 export class Adventure {
  constructor(record){
   this.record=record;this.phase='title';this.choice=null;this.elapsed=0;this.duration=3100;this.lastResult=null;this.resolution=null;this.recovered=false;
   // A committed command survives closing/reloading during its presentation.
   if(record.pending){
    const pending=record.pending,ending=BY_ID[pending.id];
-   if(ending){this.choice={ok:true,letter:ending.letter||'？',word:ending.word||'',ending};this.lastResult={record:this.record,fresh:pending.fresh,complete:pending.complete,choice:this.choice};this.record.pending=null;this.phase='result';this.recovered=true;}
+   if(ending){this.choice={ok:true,letter:ending.letter,word:ending.word||'',ending};this.lastResult={record:this.record,fresh:pending.fresh,complete:pending.complete,choice:this.choice};this.record.pending=null;this.phase='result';this.recovered=true;}
   }
  }
  battle(){if(this.phase==='resolve')return false;this.phase='battle';this.choice=null;this.resolution=null;this.elapsed=0;return true;}

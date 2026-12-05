@@ -1,6 +1,6 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.1';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.2';
-import {Adventure} from './engine.js?v=1.0.1';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.3';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.3';
+import {Adventure} from './engine.js?v=1.0.3';
 import {Scene} from './scene.js?v=1.0.2';
 import {Sound} from './audio.js?v=1.0.0';
 
@@ -39,7 +39,7 @@ function showResult(result){
  if(!result)return;save();progress();const {choice,fresh}=result,e=choice.ending;
  scene.set('result',e.effect,1);$('scene').setAttribute('aria-label',e.line+' '+e.last);
  $('newBadge').hidden=!fresh;$('endingNumber').textContent=`結果発表　結末 ${String(ENDINGS.indexOf(e)+1).padStart(2,'0')} / ${ENDINGS.length}`;
- $('resultCommand').textContent=choice.word?`あなたが選んだのは「${choice.word}」`:'前の行動の結果から再開しました。';
+ $('resultCommand').textContent=choice.word?`あなたが選んだのは「${choice.word}」`:choice.letter===null?'前の行動の結果から再開しました。':`入力した文字は「${choice.letter}」`;
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish();
@@ -82,7 +82,8 @@ $('executeCommand').addEventListener('click',()=>{
  const result=game.choose($('letterInput').value,motion.matches);
  if(!result.ok){$('inputError').textContent=result.error;return;}
  $('executeCommand').disabled=true;$('letterInput').blur();save();progress();
- $('chosenWord').textContent=result.word;$('commandBubble').textContent=result.word;$('commandBubble').hidden=false;
+ const commandLabel=result.word??`「${result.letter}」`;
+ $('chosenWord').textContent=commandLabel;$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
  $('actionLine').textContent=result.ending.line;$('sceneLabel').textContent='その一文字を、選んだ。';
  $('scene').setAttribute('aria-label',result.ending.line);scene.set('resolve',result.ending.effect,0);show('resolve');sound.action();
 });

@@ -1,4 +1,4 @@
-import {ENDINGS, BY_ID} from './endings.js?v=1.0.1';
+import {ENDINGS, BY_ID} from './endings.js?v=1.0.3';
 export const STORAGE_KEY='asobeat_slime_loop_v1';
 export function cleanRecord(raw) {
  const data=raw && typeof raw==='object' ? raw : {};
