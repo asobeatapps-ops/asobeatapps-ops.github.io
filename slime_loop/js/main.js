@@ -1,7 +1,7 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.5';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.5';
-import {Adventure} from './engine.js?v=1.0.5';
-import {Scene} from './scene.js?v=1.0.5';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.6';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.6';
+import {Adventure} from './engine.js?v=1.0.6';
+import {Scene} from './scene.js?v=1.0.6';
 import {Sound} from './audio.js?v=1.0.4';
 
 const $=id=>document.getElementById(id);
@@ -39,23 +39,23 @@ function showResult(result){
  if(!result)return;save();progress();const {choice,fresh}=result,e=choice.ending;
  scene.set('result',e.effect,1);$('scene').setAttribute('aria-label',e.line+' '+e.last);
  $('newBadge').hidden=!fresh;$('endingNumber').textContent=`結果発表　結末 ${String(ENDINGS.indexOf(e)+1).padStart(2,'0')} / ${ENDINGS.length}`;
- $('resultCommand').textContent=choice.word?`あなたが選んだのは「${choice.word}」`:choice.letter===null?'前の行動の結果から再開しました。':`入力した文字は「${choice.letter}」`;
+ $('resultCommand').textContent=`あなたが選んだのは「${choice.word}」`;
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish(e.effect);
- if(result.complete&&!game.record.completeShown){game.record.completeShown=true;save();openDialog($('completeDialog'));}
+ if(game.record.seen.length===ENDINGS.length&&!game.record.completeShown){game.record.completeShown=true;save();openDialog($('completeDialog'));}
 }
 function renderCollection(){
  progress();const root=$('endingGrid');root.replaceChildren();
  ENDINGS.forEach((e,i)=>{
   const found=game.record.seen.includes(e.id),card=document.createElement('details');card.className='ending-card'+(found?'':' locked');
   const summary=document.createElement('summary'),glyph=document.createElement('span'),box=document.createElement('span'),title=document.createElement('h3'),status=document.createElement('span');
-  glyph.className='ending-glyph';glyph.textContent=found?(e.letter||'？'):'？';glyph.setAttribute('aria-hidden','true');
+  glyph.className='ending-glyph';glyph.textContent=found?e.letter:'？';glyph.setAttribute('aria-hidden','true');
   title.textContent=found?e.title:`まだ見つけていない結末 ${String(i+1).padStart(2,'0')}`;
   status.className='card-status';status.textContent=found?'タップして振り返る':'タップしてヒントを見る';
   box.append(title,status);summary.append(glyph,box);card.append(summary);
   const copy=document.createElement('p');copy.className='card-copy';
-  if(found){const label=document.createElement('strong');label.className='card-hint-label';label.textContent=e.word?`「${e.word}」の結末`:'不思議な一文字の結末';const text=document.createElement('span');text.textContent=e.text+'\n\n'+e.last;copy.append(label,text);}
+  if(found){const label=document.createElement('strong');label.className='card-hint-label';label.textContent=`「${e.word}」の結末`;const text=document.createElement('span');text.textContent=e.text+'\n\n'+e.last;copy.append(label,text);}
   else{const label=document.createElement('strong');label.className='card-hint-label';label.textContent='小さなヒント';const text=document.createElement('span');text.textContent=e.hint;copy.append(label,text);}
   card.append(copy);root.append(card);
  });
@@ -82,7 +82,7 @@ $('executeCommand').addEventListener('click',()=>{
  const result=game.choose($('letterInput').value,motion.matches);
  if(!result.ok){$('inputError').textContent=result.error;return;}
  $('executeCommand').disabled=true;$('letterInput').blur();save();progress();
- const commandLabel=result.word??`「${result.letter}」`;
+ const commandLabel=result.word;
  $('chosenWord').textContent=commandLabel;$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
  $('actionLine').textContent=result.ending.line;$('sceneLabel').textContent='その一文字を、選んだ。';
  $('scene').setAttribute('aria-label',result.ending.line);scene.set('resolve',result.ending.effect,0);show('resolve');sound.action();
@@ -98,7 +98,7 @@ function updateSoundButton(){$('soundToggle').textContent=game.record.muted?'音
 function unlockAudio(){if(!game.record.muted&&(!sound.ctx||sound.ctx.state!=='running'))sound.setMuted(false);}
 document.addEventListener('click',unlockAudio,true);
 document.addEventListener('keydown',unlockAudio,true);
-$('shareX').addEventListener('click',()=>{if(game.lastResult){const c=game.lastResult.choice;share(shareText(c.ending,c.word,game.record.seen.length));}});
+$('shareX').addEventListener('click',()=>{if(game.lastResult){const c=game.lastResult.choice;share(shareText(c.ending,game.record.seen.length));}});
 $('collectionShare').addEventListener('click',shareCollection);
 $('completeShare').addEventListener('click',shareCollection);
 $('closeComplete').addEventListener('click',()=>{closeDialog($('completeDialog'));collectionReturn='result';show('collection');});

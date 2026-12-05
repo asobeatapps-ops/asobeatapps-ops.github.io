@@ -114,7 +114,6 @@ export class Scene {
  }
  heart(x,y,s){const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#f589a8';c.beginPath();c.moveTo(0,7);c.bezierCurveTo(-20,-5,-10,-19,0,-10);c.bezierCurveTo(11,-19,20,-4,0,7);c.fill();c.restore();}
  star(x,y,s,color='#f3d56d'){const c=this.ctx;c.save();c.translate(x,y);c.fillStyle=color;c.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.3:s,a=i*Math.PI/4;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();c.restore();}
- plant(x,y,s,tall=false){const c=this.ctx;this.line([[x,y],[x+s*4,y-s*(tall?150:65)]],tall?'#4c7862':'#73b881',tall?12*s:4*s);for(let i=0;i<(tall?5:3);i++){const yy=y-s*(20+i*(tall?25:18)),side=i%2?-1:1;c.fillStyle=tall?'#438d72':'#97cc7b';c.beginPath();c.ellipse(x+side*17*s,yy,25*s,10*s,side*.6,0,Math.PI*2);c.fill();}}
  spotlight(x,y,width,p){
   const c=this.ctx;
   this.rect(0,0,this.w,this.h,`rgba(15,13,41,${.43*p})`);
@@ -210,7 +209,6 @@ export class Scene {
  if(effect==='break'&&p){hero.noSword=true;c.save();c.translate(hx+60*u+p*70*u,ground-50*u-Math.sin(p*Math.PI)*80*u);c.rotate(p*7);this.rect(-3*u,-45*u,7*u,50*u,'#d5ebe9');c.restore();}
  if(effect==='soft'&&p){ss=u*mix(1,.75,p);mood='soft';}
  if(effect==='beard'&&p)mood='wise';
- if(effect==='night'&&p)mood='sleep';
  if(effect==='concert'&&p){
   this.spotlight(sx,ground+5*u,76*u,p);
   sy-=Math.abs(Math.sin(p*18))*8*u*(1-p);
@@ -263,17 +261,13 @@ export class Scene {
   this.text(p>.65?'99':String(1+Math.floor(98*p/.65)),sx,y+11*u,18*u,'#ffe696');
   for(let i=0;i<5;i++)this.star(sx+(i-2)*25*u,Math.max(12*u,y+(i%2?34:-8)*u),4*u,'#f8d173');
  }
- if(effect==='gift'&&p){const x=w*.5,y=ground-12*u;this.round(x-24*u,y-26*u,48*u,26*u,5*u,'#f3daba',ink,3);this.round(x-12*u,y-44*u,25*u,26*u,9*u,'#fff1cc',ink,2);this.rect(x-3*u,y-30*u,9*u,12*u,'#33584c');}
  if(effect==='crown'&&p){c.save();c.translate(hx,hy-140*u);c.scale(u*p,u*p);c.fillStyle='#eed16e';c.beginPath();c.moveTo(-27,0);c.lineTo(-32,-26);c.lineTo(-12,-12);c.lineTo(0,-34);c.lineTo(12,-12);c.lineTo(32,-26);c.lineTo(27,0);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();c.restore();}
- if(effect==='confused'&&p){this.text('？',hx,hy-172*u,30*u,'#f3da88');this.text('？',sx,sy-155*u,35*u,'#f3da88');}
  if(effect==='many'&&p){for(let i=0;i<Math.floor(p*24);i++){const xx=((i*173+57)%971)/971*w,yy=ground+((i*29)%101)/101*(h-ground-10);this.slime(xx,yy,u*.36,i%3?'normal':'soft',Math.sin(t+i)*.06);}}
- if(effect==='forest'&&p){for(let i=0;i<14;i++){const xx=i*w/13+Math.sin(i)*15;this.plant(xx,ground+25+(i%3)*15,u*p*(.7+i%2*.3),i%3===0);}}
  if(effect==='target'&&p){const x=w*.5,y=h*.25,size=36*u;c.strokeStyle='#f2c16d';c.lineWidth=3;c.strokeRect(x-size,y-size,size*2,size*2);this.line([[x-size-12,y],[x-size+8,y]],'#f2c16d');this.line([[x+size-8,y],[x+size+12,y]],'#f2c16d');this.text('そこは コマンドらん！',x,y+size+25,14,'#fff0ca');}
  if(effect==='spa'&&p){c.fillStyle='#8edfd26a';c.beginPath();c.ellipse(w*.5,ground+7*u,w*.38,24*u,0,0,Math.PI*2);c.fill();for(let i=0;i<5;i++){const x=w*(.2+i*.15),y=ground-25*u;c.strokeStyle='#e7f5dd99';c.lineWidth=4*u*p;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+20*u,y-30*u,x-20*u,y-45*u,x+Math.sin(t+i)*12*u,y-80*u);c.stroke();}}
  if(['heart','peace'].includes(effect)&&p){for(let i=0;i<7;i++){const x=w*(.17+i*.11),y=ground-135*u-((t*13+i*21)%65)*p;if(effect==='heart')this.heart(x,y,u*.8*p);else{this.star(x,y,7*u*p,i%2?'#e5a8ae':'#f4d48c');}}}
  if(['throw','crown','burn','shine','break','hammer'].includes(effect)&&p){for(let i=0;i<12;i++){const x=w*.5+Math.cos(i*2.4)*p*w*.36,y=ground-70*u+Math.sin(i*2.4)*p*h*.3;this.star(x,y,(3+i%3)*u*(1-p*.4),i%2?'#e9bc70':'#d1ebc0');}}
  c.restore();
- if(effect==='night'&&p){this.rect(0,0,w,h,`rgba(6,16,35,${p*.55})`);c.fillStyle='#efe6b6';c.beginPath();c.arc(w*.77,h*.18,20*u,0,Math.PI*2);c.fill();this.text('すや……',w*.65,ground-130*u,16,'#e7eadb');}
  // Small corner details belong to the landscape, without decorative English UI.
  this.rect(12,12,18,3,'#8ab39d');this.rect(12,12,3,18,'#8ab39d');this.rect(w-30,12,18,3,'#8ab39d');this.rect(w-15,12,3,18,'#8ab39d');
  c.restore();
