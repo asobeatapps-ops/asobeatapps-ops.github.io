@@ -1,5 +1,5 @@
-import {parseLetter,BY_ID} from './endings.js?v=1.0.9';
-import {discover} from './storage.js?v=1.0.9';
+import {parseLetter,BY_ID} from './endings.js?v=1.0.10';
+import {discover} from './storage.js?v=1.0.10';
 export class Adventure {
  constructor(record){
   this.record=record;this.phase='title';this.choice=null;this.elapsed=0;this.duration=3100;this.lastResult=null;this.resolution=null;this.recovered=false;

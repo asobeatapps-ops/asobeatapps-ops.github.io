@@ -13,6 +13,8 @@ test('12 endings resolve to distinct effects and the old save filters only unsup
   const choice=parseLetter(ending.letter);
   assert(choice.ok);assert.equal(choice.ending.id,ending.id);assert.equal(choice.word,ending.letter+'げる');
   assert.match(ending.letter,/^[ぁ-ゖ]$/u);assert(ending.text.length>50);assert(ending.hint);
+  assert(!ending.hint.includes(ending.word),ending.id);
+  assert.doesNotMatch(ending.hint,/漢字|「[ぁ-ゖ]」/u,ending.id);
  }
  const oldSave=cleanRecord({seen:['escape','attach','beard'],attempts:3,muted:true,pending:{id:'beard'}});
  assert.deepEqual(oldSave.seen,['escape']);assert.equal(oldSave.attempts,3);assert.equal(oldSave.muted,true);assert.equal(oldSave.pending,null);

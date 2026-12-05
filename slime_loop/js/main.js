@@ -1,7 +1,7 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.9';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.9';
-import {Adventure} from './engine.js?v=1.0.9';
-import {Scene} from './scene.js?v=1.0.6';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.10';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.10';
+import {Adventure} from './engine.js?v=1.0.10';
+import {Scene} from './scene.js?v=1.0.10';
 import {Sound} from './audio.js?v=1.0.4';
 
 const $=id=>document.getElementById(id);
