@@ -1,0 +1,4 @@
+DotGothic16 / Fontworks Inc.
+Source: https://github.com/google/fonts/tree/main/ofl/dotgothic16
+License: SIL Open Font License 1.1 (OFL.txt)
+rpg-jp.woff is a subset of the original font for this game.

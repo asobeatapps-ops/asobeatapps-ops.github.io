@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10182f">
+  <title>スライムが現れた｜アソビート</title>
+  <meta name="description" content="スライムとの戦闘。コマンドは「〇げる」だけ。好きな一文字を入れて、21の予想外の結末を探す無料ブラウザゲーム。">
+  <link rel="canonical" href="https://asobeatapps-ops.github.io/slime_loop/">
+  <meta property="og:title" content="スライムが現れた">
+  <meta property="og:description" content="「〇げる」に一文字。逃げるだけが、冒険じゃない。21の結末を探そう。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asobeatapps-ops.github.io/slime_loop/">
+  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.0">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="スライムが現れた 〇げるに一文字を入れて結末を探すゲーム。草原の勇者と緑のスライム。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="スライムが現れた">
+  <meta name="twitter:description" content="「〇げる」に一文字。逃げるだけが、冒険じゃない。">
+  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.0">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1.0.0">
+  <script type="module" src="js/main.js?v=1.0.0"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-link" href="https://asobeatapps-ops.github.io/gamehome/" aria-label="ゲームホームへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg><span>ゲームホーム</span></a>
+    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="false">音なし</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 21</span></button></div>
+  </header>
+  <main id="main">
+    <div id="sceneShell" class="scene-shell">
+      <div class="scene-top"><span id="sceneLabel" class="scene-label">はじまりの草原</span><span id="turnCount" class="scene-turn">経過 0刻</span></div>
+      <canvas id="scene" role="img" aria-label="草原で向かい合う勇者と、ぷるぷるした緑色のスライム"></canvas>
+      <p id="sceneFallback" class="scene-fallback" hidden>草原で、勇者とスライムが向かい合っています。</p>
+      <div id="commandBubble" class="command-bubble" hidden aria-hidden="true"></div>
+      <div class="scene-bottom" aria-hidden="true"><span>ゆうしゃ</span><span>スライム</span></div>
+    </div>
+
+    <section id="titleScreen" class="panel title-panel" aria-labelledby="gameTitle">
+      <p class="small-label">一文字で、運命が変わる。</p>
+      <h1 id="gameTitle">スライムが<span>現れた</span></h1>
+      <p class="intro">コマンドは「<strong>〇げる</strong>」だけ。<br>〇に入れる一文字を、あなたが決める。</p>
+      <button id="startGame" class="primary" type="button">たたかう</button>
+      <p class="title-note">時間は、行動を実行したときだけ進みます。</p>
+    </section>
+
+    <section id="battleScreen" class="panel battle-panel" aria-labelledby="battleTitle" hidden>
+      <div class="dialogue"><span class="dialogue-mark" aria-hidden="true">◆</span><div><h2 id="battleTitle">スライムが 現れた！！</h2><p>あなたは どうする？</p></div></div>
+      <form id="commandForm" novalidate autocomplete="off">
+        <label class="command-label" for="letterInput">〇に、好きな一文字を入れてください</label>
+        <div class="command-row"><div class="command-word"><input id="letterInput" name="letter" type="text" inputmode="text" maxlength="32" placeholder="〇" aria-label="〇げるに入れる一文字" aria-describedby="inputHelp inputError" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span aria-hidden="true">げる</span></div><button id="executeCommand" class="primary command-submit" type="button" disabled>実行</button></div>
+        <p id="inputHelp" class="field-note">ひらがなも、カタカナも。それ以外の一文字も。</p>
+        <p id="inputError" class="input-error" role="status" aria-live="polite"></p>
+      </form>
+      <p id="battleFootnote" class="battle-footnote">逃げるだけが、冒険じゃない。</p>
+    </section>
+
+    <section id="resolveScreen" class="panel resolve-panel" aria-labelledby="actionLine" hidden>
+      <p class="small-label">あなたのコマンド</p><p id="chosenWord" class="chosen-word"></p>
+      <h2 id="actionLine"></h2>
+      <button id="skipAnimation" class="text-button" type="button">演出をとばす</button>
+    </section>
+
+    <section id="resultScreen" class="panel result-panel" aria-labelledby="endingTitle" hidden>
+      <div class="result-eyebrow"><span id="newBadge" class="new-badge" hidden>新しい結末！</span><span id="endingNumber" class="small-label"></span></div>
+      <p id="resultCommand" class="result-command"></p>
+      <h2 id="endingTitle" class="ending-title"></h2>
+      <p id="endingStory" class="ending-story"></p>
+      <p id="endingLast" class="ending-last"></p>
+      <p id="progressText" class="progress-text"></p>
+      <div class="result-actions"><button id="tryAgain" class="primary" type="button">もう一度たたかう</button><button id="resultCollection" class="secondary" type="button">結末の図鑑を見る</button></div>
+      <button id="shareX" class="text-button share-button" type="button">Xで結果を共有</button>
+      <div id="resultAd" hidden aria-hidden="true" data-ad-placement="result-bottom"></div>
+    </section>
+
+    <section id="collectionScreen" class="panel collection-panel" aria-labelledby="collectionTitle" hidden>
+      <div class="collection-heading"><div><p class="small-label">冒険は、一文字ずつ。</p><h2 id="collectionTitle">結末の図鑑</h2></div><button id="collectionBack" class="secondary compact" type="button">戻る</button></div>
+      <div class="collection-progress"><strong id="collectionCount">0 / 21</strong><span>の結末を発見</span><div class="progress-track"><div id="collectionBar"></div></div></div>
+      <p class="collection-help">見つけた結末を振り返ったり、未発見の結末のヒントを読めます。</p>
+      <div id="endingGrid" class="ending-grid"></div>
+      <div class="collection-tools"><button id="collectionShare" class="text-button" type="button">Xで図鑑の達成度を共有</button><button id="openReset" class="text-button danger-text" type="button">図鑑を最初からにする</button></div>
+    </section>
+  </main>
+  <footer class="footer"><span>アソビート</span><a href="privacy.html">プライバシーポリシー</a><button id="backTitle" class="footer-button" type="button" hidden>タイトルへ</button></footer>
+</div>
+<dialog id="completeDialog" class="modal" aria-labelledby="completeTitle"><div class="modal-inner"><p class="celebration" aria-hidden="true">✦ ✦ ✦</p><p class="small-label">すべての結末を発見！</p><h2 id="completeTitle">一文字ぶんの冒険が、<br>こんなにたくさん。</h2><p>全21の結末、発見おめでとうございます！<br>遊んでいただき、ありがとうございました。</p><div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div></div></dialog>
+<dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザで見つけた結末と行動時間を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript-note">このゲームにはJavaScriptが必要です。ブラウザの設定を確認してください。</p></noscript>
+</body></html>

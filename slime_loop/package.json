@@ -1,0 +1,15 @@
+{
+  "name": "asobeat-slime-loop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "python3 tests/check.py",
+    "assets": "node scripts/draw-assets.mjs",
+    "portable": "python3 scripts/build-portable.py"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
