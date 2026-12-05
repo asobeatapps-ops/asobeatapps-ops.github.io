@@ -14,7 +14,8 @@ export const ENDINGS = [
    last:'98Gで買えるのは、思い出だけ。',hint:'古いペンキや塗装が取れるときの「はげる」。'},
   {id:'sharpen',letter:'と',title:'剣より言い訳が鋭い。',effect:'kanji:glow:と',
    line:'勇者は 剣をぴかぴかに研いだ！',text:'草原の石で剣を研げると聞き、勇者は長いこと刃を磨いた。\nぴかぴかになった刃に映ったのは、とっくに帰り支度をしたスライム。\n勇者は「これは戦いの準備じゃなくて掃除です」と、かつてない早口で言った。',
-   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'}
+   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'},
+ {id:'break',letter:'も',title:'伝説の剣、持ち手だけ。',effect:'break',line:'つるぎの もちてが もげた！',text:'勇者が剣を構えた瞬間、持ち手だけが取れた。\n伝説の剣は、思っていたより接着剤に頼っていた。\nスライムは、そっと修理屋の地図を差し出した。',last:'勇者一行の次の目的地が決まった。',hint:'つながっていた部分が、ぽろっと取れた。'}
 ].map(ending=>({...ending,word:ending.letter+'げる'}));
 export const BY_ID = Object.fromEntries(ENDINGS.map(e => [e.id, e]));
 const byLetter = new Map(ENDINGS.map(e=>[e.letter,e]));

@@ -4,11 +4,11 @@ import {ENDINGS,parseLetter,shareText} from '../js/endings.js';
 import {cleanRecord,readRecord,writeRecord,discover} from '../js/storage.js';
 import {Adventure} from '../js/engine.js';
 
-test('11 endings resolve to distinct effects and the old save filters only unsupported IDs',()=>{
- assert.equal(ENDINGS.length,11);
- assert.equal(new Set(ENDINGS.map(e=>e.id)).size,11);
- assert.equal(new Set(ENDINGS.map(e=>e.letter)).size,11);
- assert.equal(new Set(ENDINGS.map(e=>e.effect)).size,11);
+test('12 endings resolve to distinct effects and the old save filters only unsupported IDs',()=>{
+ assert.equal(ENDINGS.length,12);
+ assert.equal(new Set(ENDINGS.map(e=>e.id)).size,12);
+ assert.equal(new Set(ENDINGS.map(e=>e.letter)).size,12);
+ assert.equal(new Set(ENDINGS.map(e=>e.effect)).size,12);
  for(const ending of ENDINGS){
   const choice=parseLetter(ending.letter);
   assert(choice.ok);assert.equal(choice.ending.id,ending.id);assert.equal(choice.word,ending.letter+'げる');
@@ -34,6 +34,8 @@ test('each input has the same ending regardless of discoveries; saves retain sup
 });
 test('only supported single hiragana execute',()=>{
  assert.equal(parseLetter(' に ').ending.id,'escape');
+ assert.equal(parseLetter('も').ending.id,'break');
+ assert(!parseLetter('か').ok);
  for(const value of ['',' ','逃','上','シ','ﾆ','にげる','ひろ','A','２','🌱','〇','に\uFE00','に\u200d','め']){
   assert(!parseLetter(value).ok,JSON.stringify(value));
  }
@@ -49,8 +51,8 @@ test('animation progress pauses in background, clamps large frame jumps and comp
  game.battle();game.choose('な',true);assert.equal(game.duration,600);for(let i=0;i<8;i++)game.advance(80);assert.equal(game.phase,'result');
 });
 test('all endings complete exactly once',()=>{
- let record=cleanRecord({});for(const e of ENDINGS){const r=discover(record,e.id);record=r.record;assert.equal(r.complete,record.seen.length===11);}
- assert.equal(record.seen.length,11);assert(!discover(record,'escape').complete);assert.throws(()=>discover(record,'<bad>'));
+ let record=cleanRecord({});for(const e of ENDINGS){const r=discover(record,e.id);record=r.record;assert.equal(r.complete,record.seen.length===12);}
+ assert.equal(record.seen.length,12);assert(!discover(record,'escape').complete);assert.throws(()=>discover(record,'<bad>'));
 });
 test('malformed storage and access denial fall back safely; only ending IDs and settings are persisted',()=>{
  const bad={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};assert(!readRecord(bad).available);assert(!writeRecord(bad,cleanRecord({})));
@@ -59,7 +61,7 @@ test('malformed storage and access denial fall back safely; only ending IDs and 
  assert(writeRecord(memory,clean));assert(!memory.value.includes('secret'));assert(!memory.value.includes('lastLetter'));assert.deepEqual(readRecord(memory).record,clean);
 });
 test('sharing identifies the selected command, ending and progress without automatically publishing',()=>{
- const choice=parseLetter('な'),text=shareText(choice.ending,3);assert(text.includes('なげる'));assert(text.includes(choice.ending.title));assert(text.includes('3 / 11'));assert(text.includes('#スライムが現れた'));
+ const choice=parseLetter('な'),text=shareText(choice.ending,3);assert(text.includes('なげる'));assert(text.includes(choice.ending.title));assert(text.includes('3 / 12'));assert(text.includes('#スライムが現れた'));
 });
 
 test('world time advances on a valid explicit action only, independently of visual elapsed time',()=>{

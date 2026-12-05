@@ -1,6 +1,6 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.8';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.8';
-import {Adventure} from './engine.js?v=1.0.8';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.9';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.9';
+import {Adventure} from './engine.js?v=1.0.9';
 import {Scene} from './scene.js?v=1.0.6';
 import {Sound} from './audio.js?v=1.0.4';
 
@@ -43,7 +43,7 @@ function showResult(result){
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish(e.effect);
- if(game.record.seen.length===ENDINGS.length&&!game.record.completeShown){game.record.completeShown=true;save();openDialog($('completeDialog'));}
+ openEpilogueIfReady();
 }
 function renderCollection(){
  progress();const root=$('endingGrid');root.replaceChildren();
@@ -71,6 +71,19 @@ function share(text){
 }
 function openDialog(dialog){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
 function closeDialog(dialog){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
+const epiloguePages=['epilogueReveal','epilogueWalk','epilogueThanks'];
+function showEpiloguePage(page){
+ for(const id of epiloguePages)$(id).hidden=id!==page;
+ const title=page+'Title';
+ $('completeDialog').setAttribute('aria-labelledby',title);
+ return $(title);
+}
+function openEpilogueIfReady(){
+ if(game.record.seen.length!==ENDINGS.length||game.record.completeShown)return;
+ const heading=showEpiloguePage('epilogueReveal');
+ openDialog($('completeDialog'));
+ heading.focus();
+}
 $('startGame').addEventListener('click',begin);
 $('tryAgain').addEventListener('click',begin);
 $('letterInput').addEventListener('compositionstart',()=>{composing=true;$('executeCommand').disabled=true;});
@@ -100,8 +113,13 @@ document.addEventListener('click',unlockAudio,true);
 document.addEventListener('keydown',unlockAudio,true);
 $('shareX').addEventListener('click',()=>{if(game.lastResult){const c=game.lastResult.choice;share(shareText(c.ending,game.record.seen.length));}});
 $('collectionShare').addEventListener('click',shareCollection);
+$('epilogueContinue').addEventListener('click',()=>showEpiloguePage('epilogueWalk').focus());
+$('epilogueFinish').addEventListener('click',()=>{
+ showEpiloguePage('epilogueThanks').focus();
+ game.record.completeShown=true;save();
+});
 $('completeShare').addEventListener('click',shareCollection);
-$('closeComplete').addEventListener('click',()=>{closeDialog($('completeDialog'));collectionReturn='result';show('collection');});
+$('closeComplete').addEventListener('click',()=>{closeDialog($('completeDialog'));collectionReturn=active;show('collection');});
 $('openReset').addEventListener('click',()=>openDialog($('resetDialog')));
 $('cancelReset').addEventListener('click',()=>closeDialog($('resetDialog')));
 $('confirmReset').addEventListener('click',()=>{const muted=game.record.muted;game.record=cleanRecord({muted});game.lastResult=null;game.title();collectionReturn='title';save();progress();renderCollection();closeDialog($('resetDialog'));notify('図鑑を最初からにしました。');});
@@ -121,7 +139,7 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-updateSoundButton();progress();if(game.recovered)showResult(game.lastResult);else show('title',{focus:false});scene.resize();
+updateSoundButton();progress();if(game.recovered)showResult(game.lastResult);else{show('title',{focus:false});openEpilogueIfReady();}scene.resize();
 if(!scene.ctx){$('scene').hidden=true;$('sceneFallback').hidden=false;}
 if(!saved.available){storageWarningShown=true;notify('記録を保存できませんが、ゲームは遊べます。この画面を閉じると図鑑が失われる場合があります。');}
 requestAnimationFrame(tick);

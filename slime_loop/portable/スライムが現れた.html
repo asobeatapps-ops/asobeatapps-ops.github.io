@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10182f">
   <title>スライムが現れた｜アソビート</title>
-  <meta name="description" content="スライムとの戦闘。コマンドは「〇げる」だけ。ひらがな一文字を入れて、11の予想外の結末を探す無料ブラウザゲーム。">
+  <meta name="description" content="スライムとの戦闘。コマンドは「〇げる」だけ。ひらがな一文字を入れて、12の予想外の結末を探す無料ブラウザゲーム。">
   <link rel="canonical" href="https://asobeatapps-ops.github.io/slime_loop/">
   <meta property="og:title" content="スライムが現れた">
-  <meta property="og:description" content="「〇げる」にひらがな一文字。逃げるだけが、冒険じゃない。11の結末を探そう。">
+  <meta property="og:description" content="「〇げる」にひらがな一文字。逃げるだけが、冒険じゃない。12の結末を探そう。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asobeatapps-ops.github.io/slime_loop/">
-  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.8">
+  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="スライムが現れた">
   <meta name="twitter:description" content="「〇げる」にひらがな一文字。逃げるだけが、冒険じゃない。">
-  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.8">
+  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.9">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTgiIGZpbGw9IiMxNzJlM2IiLz48cGF0aCBkPSJNMTMgNTlDNyA0OSAxOSAzNSAyMyAyN0MyNyAxNiAzOCAxNCA0NCAyM0M1MyAxNCA2NSAyNCA2NiAzN0M3NyA1MyA2NyA2NiA0OSA2MkMzMyA2NiAyMSA2NiAxMyA1OVoiIGZpbGw9IiM4MmRmYWMiIHN0cm9rZT0iIzBlMmYyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDIiIHJ4PSI1IiByeT0iNyIgZmlsbD0iIzE3MzYzNyIvPjxlbGxpcHNlIGN4PSI1MyIgY3k9IjQyIiByeD0iNSIgcnk9IjciIGZpbGw9IiMxNzM2MzciLz48cGF0aCBkPSJtMzUgNTUgNiAzIDYtMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTczNjM3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
 /* Embedded DotGothic16 font license:
@@ -131,13 +131,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .scene-turn{font-size:14px;color:#f2e8bf;padding:2px 10px;background:#101e32c9;border:1px solid #68828c;font-variant-numeric:tabular-nums}.scene-turn:focus{outline:2px solid #e9cb78}@media(max-width:520px){.scene-turn{font-size:12px}}
 
+.epilogue .epilogue-kicker{color:#e3c77e;margin-bottom:8px}
+.epilogue .epilogue-quote{margin:18px 0;padding:9px 14px;border-left:3px solid #cda365;background:#212f4b;color:#fff0c4}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <a class="home-link" href="https://asobeatapps-ops.github.io/gamehome/"><span>ほかのゲーム</span></a>
-    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="true">音あり</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 11</span></button></div>
+    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="true">音あり</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 12</span></button></div>
   </header>
   <main id="main">
     <div id="sceneShell" class="scene-shell">
@@ -190,7 +193,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="collectionScreen" class="panel collection-panel" aria-labelledby="collectionTitle" hidden>
       <div class="collection-heading"><div><p class="small-label">冒険は、一文字ずつ。</p><h2 id="collectionTitle">結末の図鑑</h2></div><button id="collectionBack" class="secondary compact" type="button">戻る</button></div>
-      <div class="collection-progress"><strong id="collectionCount">0 / 11</strong><span>の結末を発見</span><div class="progress-track"><div id="collectionBar"></div></div></div>
+      <div class="collection-progress"><strong id="collectionCount">0 / 12</strong><span>の結末を発見</span><div class="progress-track"><div id="collectionBar"></div></div></div>
       <p class="collection-help">見つけた結末を振り返ったり、未発見の結末のヒントを読めます。</p>
       <div id="endingGrid" class="ending-grid"></div>
       <div class="collection-tools"><button id="collectionShare" class="text-button" type="button">Xで図鑑の達成度を共有</button><button id="openReset" class="text-button danger-text" type="button">図鑑を最初からにする</button></div>
@@ -198,7 +201,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </main>
   <footer class="footer"><span>アソビート</span><a href="https://www.irasutoya.com/">イラスト：いらすとや</a><a href="privacy.html">プライバシーポリシー</a><button id="backTitle" class="footer-button" type="button" hidden>タイトルへ</button></footer>
 </div>
-<dialog id="completeDialog" class="modal" aria-labelledby="completeTitle"><div class="modal-inner"><p class="celebration" aria-hidden="true">✦ ✦ ✦</p><p class="small-label">すべての結末を発見！</p><h2 id="completeTitle">一文字ぶんの冒険が、<br>こんなにたくさん。</h2><p>全11の結末、発見おめでとうございます！<br>遊んでいただき、ありがとうございました。</p><div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div></div></dialog>
+<dialog id="completeDialog" class="modal epilogue" aria-labelledby="epilogueRevealTitle">
+  <div class="modal-inner">
+    <section id="epilogueReveal">
+      <p class="small-label epilogue-kicker">全12の結末を発見 · 後日談</p>
+      <h2 id="epilogueRevealTitle" tabindex="-1">魔王さま、お迎えです。</h2>
+      <p>最後の戦いが終わると、黒い馬車が草原に止まった。百匹の魔物が降りてきて、勇者のとなりにいる青いスライムにひざまずいた。</p>
+      <p class="epilogue-quote">「魔王さま。今日の世界征服は、いかがでしたか？」</p>
+      <p>スライムは、勇者と遊んだ記録を見せた。魔物たちは一斉に「大成功」と書きとめた。</p>
+      <div class="modal-actions"><button id="epilogueContinue" class="primary" type="button">続きを読む</button></div>
+    </section>
+    <section id="epilogueWalk" hidden>
+      <p class="small-label epilogue-kicker">後日談</p>
+      <h2 id="epilogueWalkTitle" tabindex="-1">世界より手ごわいもの。</h2>
+      <p>馬車が去ると、魔王は急に小声になった。</p>
+      <p class="epilogue-quote">「……お城までついてきてくれる？ 暗い廊下、ひとりじゃ通れなくて」</p>
+      <p>勇者はたいまつを掲げた。スライムはそのとなりに、ぴたりとくっついた。</p>
+      <p>その夜、世界でいちばん恐れられる魔王は、玄関の灯りが見えるまで勇者のマントを離さなかった。</p>
+      <div class="modal-actions"><button id="epilogueFinish" class="primary" type="button">読み終える</button></div>
+    </section>
+    <section id="epilogueThanks" hidden>
+      <p class="celebration" aria-hidden="true">✦ ✦ ✦</p>
+      <h2 id="epilogueThanksTitle" tabindex="-1">遊んでいただき、ありがとうございました。</h2>
+      <p>勇者とスライムの最後まで、一緒に見届けてくださってありがとうございます。</p>
+      <div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div>
+    </section>
+  </div>
+</dialog>
 <dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザで見つけた結末と行動時間を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p class="noscript-note">このゲームにはJavaScriptが必要です。ブラウザの設定を確認してください。</p></noscript>
@@ -219,7 +248,8 @@ const ENDINGS = [
    last:'98Gで買えるのは、思い出だけ。',hint:'古いペンキや塗装が取れるときの「はげる」。'},
   {id:'sharpen',letter:'と',title:'剣より言い訳が鋭い。',effect:'kanji:glow:と',
    line:'勇者は 剣をぴかぴかに研いだ！',text:'草原の石で剣を研げると聞き、勇者は長いこと刃を磨いた。\nぴかぴかになった刃に映ったのは、とっくに帰り支度をしたスライム。\n勇者は「これは戦いの準備じゃなくて掃除です」と、かつてない早口で言った。',
-   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'}
+   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'},
+ {id:'break',letter:'も',title:'伝説の剣、持ち手だけ。',effect:'break',line:'つるぎの もちてが もげた！',text:'勇者が剣を構えた瞬間、持ち手だけが取れた。\n伝説の剣は、思っていたより接着剤に頼っていた。\nスライムは、そっと修理屋の地図を差し出した。',last:'勇者一行の次の目的地が決まった。',hint:'つながっていた部分が、ぽろっと取れた。'}
 ].map(ending=>({...ending,word:ending.letter+'げる'}));
 const BY_ID = Object.fromEntries(ENDINGS.map(e => [e.id, e]));
 const byLetter = new Map(ENDINGS.map(e=>[e.letter,e]));
@@ -716,7 +746,7 @@ function showResult(result){
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish(e.effect);
- if(game.record.seen.length===ENDINGS.length&&!game.record.completeShown){game.record.completeShown=true;save();openDialog($('completeDialog'));}
+ openEpilogueIfReady();
 }
 function renderCollection(){
  progress();const root=$('endingGrid');root.replaceChildren();
@@ -744,6 +774,19 @@ function share(text){
 }
 function openDialog(dialog){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
 function closeDialog(dialog){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
+const epiloguePages=['epilogueReveal','epilogueWalk','epilogueThanks'];
+function showEpiloguePage(page){
+ for(const id of epiloguePages)$(id).hidden=id!==page;
+ const title=page+'Title';
+ $('completeDialog').setAttribute('aria-labelledby',title);
+ return $(title);
+}
+function openEpilogueIfReady(){
+ if(game.record.seen.length!==ENDINGS.length||game.record.completeShown)return;
+ const heading=showEpiloguePage('epilogueReveal');
+ openDialog($('completeDialog'));
+ heading.focus();
+}
 $('startGame').addEventListener('click',begin);
 $('tryAgain').addEventListener('click',begin);
 $('letterInput').addEventListener('compositionstart',()=>{composing=true;$('executeCommand').disabled=true;});
@@ -773,8 +816,13 @@ document.addEventListener('click',unlockAudio,true);
 document.addEventListener('keydown',unlockAudio,true);
 $('shareX').addEventListener('click',()=>{if(game.lastResult){const c=game.lastResult.choice;share(shareText(c.ending,game.record.seen.length));}});
 $('collectionShare').addEventListener('click',shareCollection);
+$('epilogueContinue').addEventListener('click',()=>showEpiloguePage('epilogueWalk').focus());
+$('epilogueFinish').addEventListener('click',()=>{
+ showEpiloguePage('epilogueThanks').focus();
+ game.record.completeShown=true;save();
+});
 $('completeShare').addEventListener('click',shareCollection);
-$('closeComplete').addEventListener('click',()=>{closeDialog($('completeDialog'));collectionReturn='result';show('collection');});
+$('closeComplete').addEventListener('click',()=>{closeDialog($('completeDialog'));collectionReturn=active;show('collection');});
 $('openReset').addEventListener('click',()=>openDialog($('resetDialog')));
 $('cancelReset').addEventListener('click',()=>closeDialog($('resetDialog')));
 $('confirmReset').addEventListener('click',()=>{const muted=game.record.muted;game.record=cleanRecord({muted});game.lastResult=null;game.title();collectionReturn='title';save();progress();renderCollection();closeDialog($('resetDialog'));notify('図鑑を最初からにしました。');});
@@ -794,7 +842,7 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-updateSoundButton();progress();if(game.recovered)showResult(game.lastResult);else show('title',{focus:false});scene.resize();
+updateSoundButton();progress();if(game.recovered)showResult(game.lastResult);else{show('title',{focus:false});openEpilogueIfReady();}scene.resize();
 if(!scene.ctx){$('scene').hidden=true;$('sceneFallback').hidden=false;}
 if(!saved.available){storageWarningShown=true;notify('記録を保存できませんが、ゲームは遊べます。この画面を閉じると図鑑が失われる場合があります。');}
 requestAnimationFrame(tick);
