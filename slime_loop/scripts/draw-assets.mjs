@@ -12,7 +12,7 @@ fs.mkdirSync(path.join(root,'qa'),{recursive:true});
 const font=process.env.SLIME_COVER_FONT||'/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc';
 if(fs.existsSync(font)){GlobalFonts.registerFromPath(font,'cover-jp');GlobalFonts.registerFromPath(font,'RpgDot');}
 globalThis.window={devicePixelRatio:1};
-const art=Object.fromEntries(await Promise.all(['hero','slime'].map(async name=>[name,await loadImage(path.join(root,'assets',name+'.webp'))])));
+const art=Object.fromEntries(await Promise.all(['hero','slime','vest'].map(async name=>[name,await loadImage(path.join(root,'assets',name+'.webp'))])));
 function surface(width,height){const canvas=createCanvas(width,height);canvas.getBoundingClientRect=()=>({width,height});const scene=new Scene(canvas,{createSurface:createCanvas,art});scene.resize();scene.reduced=false;return {canvas,scene};}
 const {canvas,scene}=surface(1200,630);scene.hero=()=>{};scene.set('title');scene.draw(0);
 const c=canvas.getContext('2d'),gradient=c.createLinearGradient(0,0,760,0);gradient.addColorStop(0,'#111e2a');gradient.addColorStop(.75,'#111e2af5');gradient.addColorStop(1,'#111e2a00');c.fillStyle=gradient;c.fillRect(0,0,800,630);

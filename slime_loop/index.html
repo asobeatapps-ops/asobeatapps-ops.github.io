@@ -22,18 +22,19 @@
   <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.1">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=1.0.0">
-  <script type="module" src="js/main.js?v=1.0.1"></script>
+  <script type="module" src="js/main.js?v=1.0.2"></script>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <a class="home-link" href="https://asobeatapps-ops.github.io/gamehome/"><span>ほかのゲーム</span></a>
-    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="false">音なし</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 21</span></button></div>
+    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="true">音あり</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 21</span></button></div>
   </header>
   <main id="main">
     <div id="sceneShell" class="scene-shell">
       <div class="scene-top"><span id="sceneLabel" class="scene-label">はじまりの草原</span><span id="turnCount" class="scene-turn">経過 0刻</span></div>
       <img id="slimeArt" src="assets/slime.webp" alt="" hidden>
+      <img id="vestArt" src="assets/vest.webp" alt="" hidden>
       <img id="heroArt" src="assets/hero.webp" alt="" hidden>
       <canvas id="scene" role="img" aria-label="草原で向かい合う勇者と、ぷるぷるした青いスライム"></canvas>
       <p id="sceneFallback" class="scene-fallback" hidden>草原で、勇者とスライムが向かい合っています。</p>

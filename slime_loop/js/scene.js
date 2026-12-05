@@ -128,7 +128,7 @@ export class Scene {
  if(effect==='shine'&&p){hero.bald=true;c.save();c.translate(hx,hy-122*u);c.rotate(t*.15);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle='#f5da7622';c.beginPath();c.moveTo(0,0);c.lineTo(150*p,-16*p);c.lineTo(150*p,16*p);c.closePath();c.fill();}c.restore();}
  if(effect==='heart'&&p)mood='blush';
  if(effect==='spa'&&p)hero.light=true;
- if(effect==='armor'&&p){hero.light=true;c.save();c.translate(hx-p*80*u,hy-60*u-p*70*u);c.rotate(-p*3);this.round(-22*u,-24*u,44*u,44*u,8*u,'#dfe6d8',ink,3);c.restore();}
+ if(effect==='armor'&&p)hero.light=true;
  if(effect==='break'&&p){hero.noSword=true;c.save();c.translate(hx+60*u+p*70*u,ground-50*u-Math.sin(p*Math.PI)*80*u);c.rotate(p*7);this.rect(-3*u,-45*u,7*u,50*u,'#d5ebe9');c.restore();}
  if(effect==='soft'&&p){ss=u*mix(1,.75,p);mood='soft';}
  if(effect==='beard'&&p)mood='wise';
@@ -136,6 +136,21 @@ export class Scene {
  if(effect==='peace'&&p)mood='soft';
  if(effect==='hammer'&&p){hero.noSword=true;sx=hx+63*u;sy=ground-110*u;ss=u*.5;rot=Math.sin(p*7)*.25;this.line([[hx+35*u,ground-35*u],[sx,sy+3*u]],'#b79667',10*u);}
  this.hero(hx,hy,hs,hero);
+ if(effect==='armor'&&p){
+  const vest=this.illustration('vest');
+  if(vest){
+   const height=70*u;
+   const width=height*(vest.naturalWidth??vest.width)/(vest.naturalHeight??vest.height);
+   const x=mix(hx,hx-54*u,p);
+   const y=mix(hy-81*u,ground-height*.44,p)-Math.sin(Math.PI*p)*66*u;
+   c.save();
+   c.translate(x,y);
+   c.rotate(-Math.PI*2*p-.26*p);
+   c.imageSmoothingEnabled=true;
+   c.drawImage(vest,-width/2,-height/2,width,height);
+   c.restore();
+  }
+ }
  if(effect==='run'&&p){for(let i=0;i<5;i++)this.line([[hx+45*u+i*7*u,hy-20*u-i*10*u],[hx+65*u+i*7*u,hy-20*u-i*10*u]],'#e3d89988',2*u);}
  if(effect==='break'&&p){this.rect(hx+35*u,hy-48*u,7*u,18*u,'#bb9a5f');}
  if(effect==='lower'&&p){c.save();c.translate(sx,sy);c.scale(u*(1+p*.3),u*mix(1,.14,p));this.slime(0,0,1,'soft');c.restore();}

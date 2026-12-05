@@ -14,7 +14,7 @@
 - Enterによるフォーム送信では行動しません。「実行」ボタンの操作で確定します。キーボードではボタンへTab移動してEnter／Spaceを使えます。
 - 20個の個別コマンドと、未対応文字の共通結果で、全21種類の結末があります。
 - ひらがな・対応するカタカナ・半角カナを正規化し、一文字として扱います。未対応の漢字や絵文字にも共通の反応があります。
-- ドット絵とRPG風のオリジナルBGMを使用しています。初回の音はオフです。
+- ドット絵とRPG風のオリジナルBGMを使用しています。初回は音ありで、最初の操作から再生します。音を切り替えた場合は設定を保存します。
 
 ## 旧作との分離
 
@@ -54,4 +54,4 @@ npm run portable
 
 描画検証と紹介画像の再生成には開発時だけ `@napi-rs/canvas` が必要です。`npm install` 後に `npm run assets` を実行します。日本語フォントは `SLIME_COVER_FONT` 環境変数で指定できます。
 
-背景と音楽はアソビートの素材です。キャラクターは、いらすとやの[スライムのイラスト](https://www.irasutoya.com/2019/09/blog-post_14.html)と[勇者のイラスト](https://www.irasutoya.com/2014/09/blog-post_308.html)を[利用規約](https://www.irasutoya.com/p/terms.html)に沿って使用しています。日本語ドットフォントはDotGothic16で、ライセンスと出典は `assets/fonts/OFL.txt` と `assets/fonts/source.txt` にあります。単体HTML版にもフォントのライセンスを同梱しています。
+背景と音楽はアソビートの素材です。キャラクターは、いらすとやの[スライムのイラスト](https://www.irasutoya.com/2019/09/blog-post_14.html)と[勇者のイラスト](https://www.irasutoya.com/2014/09/blog-post_308.html)、[ダウンベストのイラスト](https://www.irasutoya.com/2016/06/blog-post_232.html)を[利用規約](https://www.irasutoya.com/p/terms.html)に沿って使用しています。日本語ドットフォントはDotGothic16で、ライセンスと出典は `assets/fonts/OFL.txt` と `assets/fonts/source.txt` にあります。単体HTML版にもフォントのライセンスを同梱しています。

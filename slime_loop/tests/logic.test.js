@@ -31,7 +31,7 @@ test('all endings complete exactly once; arbitrary unrecognized letters do not c
 test('malformed storage and access denial fall back safely; only ending IDs and settings are persisted',()=>{
  const bad={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};assert(!readRecord(bad).available);assert(!writeRecord(bad,cleanRecord({})));
  const memory={value:'not JSON',getItem(){return this.value},setItem(k,v){this.value=v}};assert(!readRecord(memory).available);
- const clean=cleanRecord({seen:['escape','escape','no','unknown'],attempts:-5,muted:'no',completeShown:1,name:'secret',lastLetter:'秘'});assert.deepEqual(clean.seen,['escape','unknown']);assert.equal(clean.attempts,0);assert.equal(clean.muted,true);assert.equal(clean.completeShown,false);
+ const clean=cleanRecord({seen:['escape','escape','no','unknown'],attempts:-5,muted:'no',completeShown:1,name:'secret',lastLetter:'秘'});assert.deepEqual(clean.seen,['escape','unknown']);assert.equal(clean.attempts,0);assert.equal(clean.muted,false);assert.equal(cleanRecord({muted:true}).muted,true);assert.equal(clean.completeShown,false);
  assert(writeRecord(memory,clean));assert(!memory.value.includes('secret'));assert(!memory.value.includes('lastLetter'));assert.deepEqual(readRecord(memory).record,clean);
 });
 test('sharing identifies the selected command, ending and progress without automatically publishing',()=>{
