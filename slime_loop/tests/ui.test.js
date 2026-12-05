@@ -23,10 +23,10 @@ function fixture({bundled=false,record={}}={}){
  vm.runInNewContext(bundled?fs.readFileSync(new URL('../portable/スライムが現れた.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1]:source,c);return {ids,store,opened,advance(ms=80){time+=ms;frame(time)},c};
 }
 test('title, IME entry, skip, result, retry and collection stay connected',()=>{
- const f=fixture(),e=f.ids;assert(!e.titleScreen.hidden);assert(e.battleScreen.hidden);e.startGame.fire('click');assert(!e.battleScreen.hidden);assert(e.executeCommand.disabled);
+ const f=fixture(),e=f.ids;assert(!e.titleScreen.hidden);assert.equal(e.turnCount,undefined);assert(e.battleScreen.hidden);e.startGame.fire('click');assert(!e.battleScreen.hidden);assert(e.executeCommand.disabled);
  for(const invalid of ['逃','ニ','ひろ','め']){e.letterInput.value=invalid;e.letterInput.fire('input');assert(e.executeCommand.disabled);}
  e.letterInput.fire('compositionstart');e.letterInput.value='に';e.letterInput.fire('input');e.executeCommand.fire('click');assert(e.resolveScreen.hidden);
- e.letterInput.fire('compositionend');assert(!e.executeCommand.disabled);e.commandForm.fire('submit');assert(e.resolveScreen.hidden);assert.equal(e.turnCount.textContent,'経過 0刻');e.executeCommand.fire('click');assert.equal(e.turnCount.textContent,'経過 1刻');assert(!e.resolveScreen.hidden);assert.equal(e.chosenWord.textContent,'にげる');
+ e.letterInput.fire('compositionend');assert(!e.executeCommand.disabled);e.commandForm.fire('submit');assert(e.resolveScreen.hidden);assert.equal(JSON.parse(f.store.raw).attempts??0,0);e.executeCommand.fire('click');assert.equal(JSON.parse(f.store.raw).attempts,1);assert(!e.resolveScreen.hidden);assert.equal(e.chosenWord.textContent,'にげる');
  e.skipAnimation.fire('click');assert(!e.resultScreen.hidden);assert.equal(e.resultCommand.textContent,'あなたが選んだのは「にげる」');assert.equal(e.headerCount.textContent,'1 / 12');e.skipAnimation.fire('click');assert.equal(JSON.parse(f.store.raw).attempts,1);
  e.shareX.fire('click');assert.equal(f.opened.length,1);assert(f.opened[0][0].startsWith('https://x.com/intent/post?'));
  e.resultCollection.fire('click');assert.equal(e.endingGrid.children.length,12);e.openCollection.fire('click');e.collectionBack.fire('click');assert(!e.resultScreen.hidden);
@@ -64,6 +64,6 @@ test('a prior 11-ending completion unlocks the new epilogue after finding もげ
 test('100 consecutive battles preserve a single clock increment and do not add UI listeners',()=>{
  const f=fixture(),e=f.ids,before=Object.values(e).reduce((n,el)=>n+Object.values(el.events).reduce((sum,arr)=>sum+arr.length,0),0);
  for(let i=0;i<100;i++){e.startGame.fire('click');e.letterInput.value=i%2?'に':'な';e.letterInput.fire('input');e.executeCommand.fire('click');e.executeCommand.fire('click');e.skipAnimation.fire('click');e.skipAnimation.fire('click');}
- const record=JSON.parse(f.store.raw);assert.equal(record.attempts,100);assert.equal(record.seen.length,2);assert.equal(e.turnCount.textContent,'経過 100刻');assert.equal(record.pending,null);
+ const record=JSON.parse(f.store.raw);assert.equal(record.attempts,100);assert.equal(record.seen.length,2);assert.equal(record.pending,null);
  const after=Object.values(e).reduce((n,el)=>n+Object.values(el.events).reduce((sum,arr)=>sum+arr.length,0),0);assert.equal(after,before);
 });

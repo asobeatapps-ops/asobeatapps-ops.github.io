@@ -14,7 +14,7 @@ let active='title',collectionReturn='title',composing=false,toastTimer,storageWa
 scene.reduced=motion.matches;
 function notify(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
 function save(){if(!writeRecord(storage,game.record)&&!storageWarningShown){storageWarningShown=true;notify('記録を保存できません。今回は遊べますが、画面を閉じると図鑑が失われる場合があります。');}}
-function progress(){const count=game.record.seen.length;$('turnCount').textContent=`経過 ${game.record.attempts}刻`;$('headerCount').textContent=`${count} / ${ENDINGS.length}`;$('collectionCount').textContent=`${count} / ${ENDINGS.length}`;$('collectionBar').style.width=(count/ENDINGS.length*100)+'%';}
+function progress(){const count=game.record.seen.length;$('headerCount').textContent=`${count} / ${ENDINGS.length}`;$('collectionCount').textContent=`${count} / ${ENDINGS.length}`;$('collectionBar').style.width=(count/ENDINGS.length*100)+'%';}
 function show(name,{focus=true}={}){
  active=name;sound.setScene?.(name);for(const key of screens)$(key+'Screen').hidden=key!==name;
  $('sceneShell').hidden=name==='collection';$('backTitle').hidden=name==='title';$('backTitle').disabled=name==='resolve';$('openCollection').disabled=name==='resolve';

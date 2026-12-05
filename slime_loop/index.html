@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="「〇げる」にひらがな一文字。逃げるだけが、冒険じゃない。">
   <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.9">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.0.9">
-  <script type="module" src="js/main.js?v=1.0.10"></script>
+  <link rel="stylesheet" href="style.css?v=1.0.11">
+  <script type="module" src="js/main.js?v=1.0.11"></script>
 </head>
 <body>
 <div class="app">
@@ -32,7 +32,7 @@
   </header>
   <main id="main">
     <div id="sceneShell" class="scene-shell">
-      <div class="scene-top"><span id="sceneLabel" class="scene-label">はじまりの草原</span><span id="turnCount" class="scene-turn">経過 0刻</span></div>
+      <div class="scene-top"><span id="sceneLabel" class="scene-label">はじまりの草原</span></div>
       <img id="slimeArt" src="assets/slime.webp" alt="" hidden>
       <img id="vestArt" src="assets/vest.webp" alt="" hidden>
       <img id="heroArt" src="assets/hero.webp" alt="" hidden>
@@ -47,7 +47,6 @@
       <h1 id="gameTitle">スライムが<span>現れた</span></h1>
       <p class="intro">コマンドは「<strong>〇げる</strong>」だけ。<br>〇に入れるひらがな一文字を、あなたが決める。</p>
       <button id="startGame" class="primary" type="button">たたかう</button>
-      <p class="title-note">時間は、行動を実行したときだけ進みます。</p>
     </section>
 
     <section id="battleScreen" class="panel battle-panel" aria-labelledby="battleTitle" hidden>
@@ -116,7 +115,7 @@
     </section>
   </div>
 </dialog>
-<dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザで見つけた結末と行動時間を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>
+<dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザの発見記録を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p class="noscript-note">このゲームにはJavaScriptが必要です。ブラウザの設定を確認してください。</p></noscript>
 </body></html>
