@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10182f">
   <title>スライムが現れた｜アソビート</title>
-  <meta name="description" content="スライムとの戦闘。コマンドは「〇げる」だけ。漢字一文字を入れて、33の予想外の結末を探す無料ブラウザゲーム。">
+  <meta name="description" content="スライムとの戦闘。コマンドは「〇げる」だけ。漢字一文字を入れて、25の予想外の結末を探す無料ブラウザゲーム。">
   <link rel="canonical" href="https://asobeatapps-ops.github.io/slime_loop/">
   <meta property="og:title" content="スライムが現れた">
-  <meta property="og:description" content="「〇げる」に漢字一文字。逃げるだけが、冒険じゃない。33の結末を探そう。">
+  <meta property="og:description" content="「〇げる」に漢字一文字。逃げるだけが、冒険じゃない。25の結末を探そう。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asobeatapps-ops.github.io/slime_loop/">
-  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.6">
+  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="スライムが現れた">
   <meta name="twitter:description" content="「〇げる」に漢字一文字。逃げるだけが、冒険じゃない。">
-  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.6">
+  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.7">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTgiIGZpbGw9IiMxNzJlM2IiLz48cGF0aCBkPSJNMTMgNTlDNyA0OSAxOSAzNSAyMyAyN0MyNyAxNiAzOCAxNCA0NCAyM0M1MyAxNCA2NSAyNCA2NiAzN0M3NyA1MyA2NyA2NiA0OSA2MkMzMyA2NiAyMSA2NiAxMyA1OVoiIGZpbGw9IiM4MmRmYWMiIHN0cm9rZT0iIzBlMmYyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDIiIHJ4PSI1IiByeT0iNyIgZmlsbD0iIzE3MzYzNyIvPjxlbGxpcHNlIGN4PSI1MyIgY3k9IjQyIiByeD0iNSIgcnk9IjciIGZpbGw9IiMxNzM2MzciLz48cGF0aCBkPSJtMzUgNTUgNiAzIDYtMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTczNjM3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
 /* Embedded DotGothic16 font license:
@@ -131,13 +131,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .scene-turn{font-size:14px;color:#f2e8bf;padding:2px 10px;background:#101e32c9;border:1px solid #68828c;font-variant-numeric:tabular-nums}.scene-turn:focus{outline:2px solid #e9cb78}@media(max-width:520px){.scene-turn{font-size:12px}}
 
+.chosen-word ruby,.result-command ruby{ruby-position:over}
+.chosen-word rt{font-size:.45em;line-height:1.15;text-shadow:none}
+.result-command rt{font-size:12px;line-height:1.15;color:#c4dad8}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <a class="home-link" href="https://asobeatapps-ops.github.io/gamehome/"><span>ほかのゲーム</span></a>
-    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="true">音あり</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 33</span></button></div>
+    <div class="top-actions"><button id="soundToggle" class="quiet-button" type="button" aria-pressed="true">音あり</button><button id="openCollection" class="quiet-button" type="button">図鑑 <span id="headerCount">0 / 25</span></button></div>
   </header>
   <main id="main">
     <div id="sceneShell" class="scene-shell">
@@ -190,7 +194,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section id="collectionScreen" class="panel collection-panel" aria-labelledby="collectionTitle" hidden>
       <div class="collection-heading"><div><p class="small-label">冒険は、一文字ずつ。</p><h2 id="collectionTitle">結末の図鑑</h2></div><button id="collectionBack" class="secondary compact" type="button">戻る</button></div>
-      <div class="collection-progress"><strong id="collectionCount">0 / 33</strong><span>の結末を発見</span><div class="progress-track"><div id="collectionBar"></div></div></div>
+      <div class="collection-progress"><strong id="collectionCount">0 / 25</strong><span>の結末を発見</span><div class="progress-track"><div id="collectionBar"></div></div></div>
       <p class="collection-help">見つけた結末を振り返ったり、未発見の結末のヒントを読めます。</p>
       <div id="endingGrid" class="ending-grid"></div>
       <div class="collection-tools"><button id="collectionShare" class="text-button" type="button">Xで図鑑の達成度を共有</button><button id="openReset" class="text-button danger-text" type="button">図鑑を最初からにする</button></div>
@@ -198,86 +202,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </main>
   <footer class="footer"><span>アソビート</span><a href="https://www.irasutoya.com/">イラスト：いらすとや</a><a href="privacy.html">プライバシーポリシー</a><button id="backTitle" class="footer-button" type="button" hidden>タイトルへ</button></footer>
 </div>
-<dialog id="completeDialog" class="modal" aria-labelledby="completeTitle"><div class="modal-inner"><p class="celebration" aria-hidden="true">✦ ✦ ✦</p><p class="small-label">すべての結末を発見！</p><h2 id="completeTitle">一文字ぶんの冒険が、<br>こんなにたくさん。</h2><p>全33の結末、発見おめでとうございます！<br>遊んでいただき、ありがとうございました。</p><div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div></div></dialog>
+<dialog id="completeDialog" class="modal" aria-labelledby="completeTitle"><div class="modal-inner"><p class="celebration" aria-hidden="true">✦ ✦ ✦</p><p class="small-label">すべての結末を発見！</p><h2 id="completeTitle">一文字ぶんの冒険が、<br>こんなにたくさん。</h2><p>全25の結末、発見おめでとうございます！<br>遊んでいただき、ありがとうございました。</p><div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div></div></dialog>
 <dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザで見つけた結末と行動時間を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p class="noscript-note">このゲームにはJavaScriptが必要です。ブラウザの設定を確認してください。</p></noscript>
 <script>
 // All artwork, story and characters are original to this game.
 const ENDINGS = [
- {id:'escape',letter:'逃',title:'追いかけてきたのは、友情。',effect:'run',line:'あなたは にげだした！',text:'全力で逃げた。スライムも全力で追ってきた。\n三つの山を越えたところで気づいた。\nこいつ、ずっと仲間になりたそうな顔をしている。',last:'たたかう前に、友だちになった。',hint:'戦わない勇気も、立派な選択。'},
- {id:'throw',letter:'投',title:'魔王、画面の外で敗北。',effect:'throw',line:'あなたは スライムを なげた！',text:'投げたスライムは、ものすごい放物線を描いた。\nしばらくして、遠くから「ぐわあああ！」。\n魔王を倒したらしい。まだ最初の戦闘なのに。',last:'冒険の予定が、全部なくなった。',hint:'手に持ったものを、遠くへ。'},
- {id:'lower',letter:'下',title:'難易度、下げすぎました。',effect:'lower',line:'あなたは なんいどを さげた！',text:'難易度を下げた。もう少し下げた。もう一段。\nスライムは、ついに水たまりになった。\n攻撃力ゼロ。経験値ゼロ。床だけが少し滑る。',last:'最大の敵は、足元になった。',hint:'高すぎるハードルは、どうする？'},
- {id:'burn',letter:'焦',title:'勇者の焼き加減、ふつう。',effect:'burn',line:'あなたは こんがり こげた！',text:'なぜか勇者だけが、きれいなきつね色になった。\nスライムは攻撃していない。火も使っていない。\nいい匂いにつられて、村人が集まってきた。',last:'本日のおすすめには、ならなかった。',hint:'トーストを焼きすぎると……。'},
- {id:'bald',letter:'禿',title:'光属性、思わぬところで覚醒。',effect:'shine',line:'あなたの あたまが かがやいた！',text:'強い光が戦場を包んだ。魔法ではない。\n勇者の頭が、太陽をいい角度で反射している。\nスライムはまぶしくて、戦うどころではなかった。',last:'かぶとは、日焼け対策に必要です。',hint:'頭の装備を外したら、意外な輝きが。'},
- {id:'tell',letter:'告',title:'スライムへの、重大発表。',effect:'heart',line:'あなたは きもちを つげた！',text:'「ずっと、君のぷるぷるが気になっていました」\nスライムは真っ赤になった。青色だったのに。\n次の瞬間、戦闘曲が結婚行進曲になった。',last:'村長は、祝辞を考え始めた。',hint:'大事な気持ちは、心にしまわずに。'},
- {id:'finish',letter:'遂',title:'すべてを成し遂げた顔。',effect:'crown',line:'あなたは いぎょうを とげた！',text:'勇者は、とてつもなく達成感のある顔をした。\nなにを成し遂げたのかは、誰も知らない。\nスライムまで拍手しているので、たぶんすごい。',last:'とりあえず、表彰式が始まった。',hint:'目標に向かって進み、ついに成し……。'},
- {id:'bend',letter:'曲',title:'曲がったのは、世界のほう。',effect:'bend',line:'あなたは せかいを まげた！',text:'剣を曲げるつもりが、地平線が曲がった。\n山はおじぎをし、雲はくるんと丸まった。\nスライムだけは、いつもどおり柔らかかった。',last:'まっすぐ帰れる自信がない。',hint:'まっすぐな棒を、ぐにゃりと。'},
- {id:'undress',letter:'脱',title:'軽装備という名の、正装。',effect:'armor',line:'あなたの よろいが ぬげた！',text:'鎧がすぽんと外れ、身軽な旅人になった。\nスライムは急に親しみを感じたようだ。\n重たい装備がなくても、お話はできるらしい。',last:'装備を置いて、散歩に出かけた。',hint:'お風呂に入る前、服はどうなる？'},
- {id:'break',letter:'捥',title:'伝説の剣、持ち手だけ。',effect:'break',line:'つるぎの もちてが もげた！',text:'勇者が剣を構えた瞬間、持ち手だけが取れた。\n伝説の剣は、思っていたより接着剤に頼っていた。\nスライムは、そっと修理屋の地図を差し出した。',last:'勇者一行の次の目的地が決まった。',hint:'つながっていた部分が、ぽろっと取れた。「もぐ」の漢字が手がかり。'},
- {id:'level-up',letter:'上',title:'敵だけ、レベル99。',effect:'level-up',line:'スライムの レベルが あがった！',text:'レベルを上げた。自分のつもりだった。\n見間違いでなければ、頭の上に「99」が浮いたのはスライムのほう。\n経験豊富になったスライムは、勇者を初心者講習に案内した。',last:'最初の授業は「対象をよく確認しよう」。',hint:'レベルを高くするときの「あげる」は、どんな漢字？'},
- {id:'encore',letter:'上',after:'level-up',title:'スライム、アンコールに応える。',effect:'concert',line:'スライムは マイクを かまえた！',text:'今度はレベルじゃなく、声を上げた。\nスライムは松崎しげるさんにあやかって、草原じゅうに響く声で歌い出した。\n勇者は剣を置いた。両手で拍手しなきゃいけないから。',last:'アンコールの間だけ、魔王も静かに待っていた。',hint:'レベルを高くしたあと、今度は声を高く。もう一度同じ漢字を試そう。'},
- {id:'tempura',letter:'揚',title:'空に浮かぶ、天ぷら。',effect:'tempura',line:'あなたは くもを カラッと あげた！',text:'勇者が油を熱すると、ひと切れの雲が空から落ちてきた。\n衣をつけて揚げたら、外はカリッ、中はどこまでも空っぽ。\nスライムが塩を振ると、草原に一瞬だけ粉雪が降った。',last:'星を添えて、空の天ぷら定食。',hint:'油でカラッと仕上げるときの「あげる」は、どんな漢字？'},
-  {id:'peel',letter:'剥',title:'スライム、見切り品になる。',effect:'kanji:reveal:剥',
+ {id:'escape',letter:'逃',reading:'に',title:'追いかけてきたのは、友情。',effect:'run',line:'あなたは にげだした！',text:'全力で逃げた。スライムも全力で追ってきた。\n三つの山を越えたところで気づいた。\nこいつ、ずっと仲間になりたそうな顔をしている。',last:'たたかう前に、友だちになった。',hint:'戦わない勇気も、立派な選択。'},
+ {id:'throw',letter:'投',reading:'な',title:'魔王、画面の外で敗北。',effect:'throw',line:'あなたは スライムを なげた！',text:'投げたスライムは、ものすごい放物線を描いた。\nしばらくして、遠くから「ぐわあああ！」。\n魔王を倒したらしい。まだ最初の戦闘なのに。',last:'冒険の予定が、全部なくなった。',hint:'手に持ったものを、遠くへ。'},
+ {id:'lower',letter:'下',reading:'さ',title:'難易度、下げすぎました。',effect:'lower',line:'あなたは なんいどを さげた！',text:'難易度を下げた。もう少し下げた。もう一段。\nスライムは、ついに水たまりになった。\n攻撃力ゼロ。経験値ゼロ。床だけが少し滑る。',last:'最大の敵は、足元になった。',hint:'高すぎるハードルは、どうする？'},
+ {id:'burn',letter:'焦',reading:'こ',title:'勇者の焼き加減、ふつう。',effect:'burn',line:'あなたは こんがり こげた！',text:'なぜか勇者だけが、きれいなきつね色になった。\nスライムは攻撃していない。火も使っていない。\nいい匂いにつられて、村人が集まってきた。',last:'本日のおすすめには、ならなかった。',hint:'トーストを焼きすぎると……。'},
+ {id:'tell',letter:'告',reading:'つ',title:'スライムへの、重大発表。',effect:'heart',line:'あなたは きもちを つげた！',text:'「ずっと、君のぷるぷるが気になっていました」\nスライムは真っ赤になった。青色だったのに。\n次の瞬間、戦闘曲が結婚行進曲になった。',last:'村長は、祝辞を考え始めた。',hint:'大事な気持ちは、心にしまわずに。'},
+ {id:'finish',letter:'遂',reading:'と',title:'すべてを成し遂げた顔。',effect:'crown',line:'あなたは いぎょうを とげた！',text:'勇者は、とてつもなく達成感のある顔をした。\nなにを成し遂げたのかは、誰も知らない。\nスライムまで拍手しているので、たぶんすごい。',last:'とりあえず、表彰式が始まった。',hint:'目標に向かって進み、ついに成し……。'},
+ {id:'bend',letter:'曲',reading:'ま',title:'曲がったのは、世界のほう。',effect:'bend',line:'あなたは せかいを まげた！',text:'剣を曲げるつもりが、地平線が曲がった。\n山はおじぎをし、雲はくるんと丸まった。\nスライムだけは、いつもどおり柔らかかった。',last:'まっすぐ帰れる自信がない。',hint:'まっすぐな棒を、ぐにゃりと。'},
+ {id:'undress',letter:'脱',reading:'ぬ',title:'軽装備という名の、正装。',effect:'armor',line:'あなたの よろいが ぬげた！',text:'鎧がすぽんと外れ、身軽な旅人になった。\nスライムは急に親しみを感じたようだ。\n重たい装備がなくても、お話はできるらしい。',last:'装備を置いて、散歩に出かけた。',hint:'お風呂に入る前、服はどうなる？'},
+ {id:'level-up',letter:'上',reading:'あ',title:'敵だけ、レベル99。',effect:'level-up',line:'スライムの レベルが あがった！',text:'レベルを上げた。自分のつもりだった。\n見間違いでなければ、頭の上に「99」が浮いたのはスライムのほう。\n経験豊富になったスライムは、勇者を初心者講習に案内した。',last:'最初の授業は「対象をよく確認しよう」。',hint:'レベルを高くするときの「あげる」は、どんな漢字？'},
+ {id:'encore',letter:'上',reading:'あ',after:'level-up',title:'スライム、アンコールに応える。',effect:'concert',line:'スライムは マイクを かまえた！',text:'今度はレベルじゃなく、声を上げた。\nスライムは松崎しげるさんにあやかって、草原じゅうに響く声で歌い出した。\n勇者は剣を置いた。両手で拍手しなきゃいけないから。',last:'アンコールの間だけ、魔王も静かに待っていた。',hint:'レベルを高くしたあと、今度は声を高く。もう一度同じ漢字を試そう。'},
+ {id:'tempura',letter:'揚',reading:'あ',title:'空に浮かぶ、天ぷら。',effect:'tempura',line:'あなたは くもを カラッと あげた！',text:'勇者が油を熱すると、ひと切れの雲が空から落ちてきた。\n衣をつけて揚げたら、外はカリッ、中はどこまでも空っぽ。\nスライムが塩を振ると、草原に一瞬だけ粉雪が降った。',last:'星を添えて、空の天ぷら定食。',hint:'油でカラッと仕上げるときの「あげる」は、どんな漢字？'},
+  {id:'peel',letter:'剥',reading:'は',title:'スライム、見切り品になる。',effect:'kanji:reveal:剥',
    line:'スライムから 値札がはがれた！',text:'スライムの背中から、ずっと貼りついていた値札が剥げた。\n表は「98G」、裏は「本日半額」。\n勇者がそっとお財布を出すと、スライムは値札だけ置いて逃げた。',
    last:'98Gで買えるのは、思い出だけ。',hint:'古いペンキや塗装が取れるときの「はげる」。'},
-  {id:'raise-hand',letter:'挙',title:'勇者、手を挙げただけなのに。',effect:'kanji:lift:挙',
+  {id:'raise-hand',letter:'挙',reading:'あ',title:'勇者、手を挙げただけなのに。',effect:'kanji:lift:挙',
    line:'勇者が 右手を挙げた！',text:'「戦いを始めたい人」と聞かれたと思って、勇者は右手を挙げた。\n実は「草原の町内会長を引き受ける人」だった。\nスライムはすごい速さで拍手した。投票に来たのは二人だけだ。',
    last:'魔王討伐の前に、来月の回覧板。',hint:'授業で答えたいとき、手をどうする？'},
-  {id:'lantern',letter:'提',title:'魔物より先に、蛾が集まる。',effect:'kanji:glow:提',
-   line:'勇者が ランタンを提げた！',text:'勇者がランタンを手に提げると、蛾が十匹、二十匹。\nスライムまで宙に浮いて近づいてきたので、光が好きなのかと思った。\n「さっきから貸したランタンを返してほしいだけです」',
-   last:'持ち主は、ちゃんと名札をつけていた。',hint:'手にぶら下げて持つときの「さげる」。'},
-  {id:'map',letter:'広',title:'地図を広げたら、草原が狭い。',effect:'kanji:spread:広',
+  {id:'map',letter:'広',reading:'ひろ',title:'地図を広げたら、草原が狭い。',effect:'kanji:spread:広',
    line:'勇者が 地図を広げた！',text:'念のため地図を広げたら、端から端まで草原を覆ってしまった。\nスライムが赤いペンで「ここが現在地」と大きな丸を描いた。\n地図を畳んだら、その丸が鎧にくっきり移っていた。',
    last:'勇者は、歩く現在地になった。',hint:'折りたたんだ地図を開く。'},
-  {id:'flag',letter:'掲',title:'その旗、営業中。',effect:'kanji:lift:掲',
+  {id:'flag',letter:'掲',reading:'かか',title:'その旗、営業中。',effect:'kanji:lift:掲',
    line:'勇者が 旗を掲げた！',text:'降参のつもりで白い旗を掲げた。裏には「営業中」と大きく書いてあった。\n遠くから魔物が並び始め、スライムはレジ係に。\n勇者は仕方なく、拾った石をお土産として売り始めた。',
    last:'一番人気は、石に見える石。',hint:'旗や看板を、高く見えるところへ。'},
-  {id:'offering',letter:'捧',title:'伝説に捧げる、五分だけ。',effect:'kanji:glow:捧',
+  {id:'offering',letter:'捧',reading:'ささ',title:'伝説に捧げる、五分だけ。',effect:'kanji:glow:捧',
    line:'勇者が 祠に時間を捧げた！',text:'古い祠から「何を捧げますか」と聞かれた。勇者は五分と答えた。\nすると祠から砂時計が出てきて、草原が妙に静かになった。\nスライムは五分間だけ昼寝をし、それから元気に帰っていった。',
    last:'戦闘を終わらせたのは、時間の寄付。',hint:'祠に大切なものをお供えするときの言葉。'},
-  {id:'carry',letter:'担',title:'町まで運んだのは、スライム。',effect:'kanji:lift:担',
+  {id:'carry',letter:'担',reading:'かつ',title:'町まで運んだのは、スライム。',effect:'kanji:lift:担',
    line:'スライムが 勇者を担いだ！',text:'「これなら担げる」と言った直後、勇者の足が宙に浮いた。\n言ったのはスライムだった。揺れが少なく、乗り心地は意外といい。\n町に着くと、すでに馬車乗り場が「スライム乗り場」に変わっていた。',
    last:'勇者も帰りの切符を買った。',hint:'肩に載せて運ぶことができる。'},
-  {id:'sky',letter:'仰',title:'勇者、空に急かされる。',effect:'kanji:glow:仰',
-   line:'二人は そろって 空を見上げた！',text:'こんなに空を大きく仰げるなら、少しくらい寄り道してもいい。\n雲がゆっくり流れ、「はやく」と読める形になった。\n勇者が目を閉じても、スライムがわざわざ読み上げてくれた。',
-   last:'空の説教は、聞き流せなかった。',hint:'空を見上げる「あおげる」の漢字。'},
-  {id:'pour-tea',letter:'注',title:'雨を、お茶に変える係。',effect:'kanji:water:注',
+  {id:'pour-tea',letter:'注',reading:'そそ',title:'雨を、お茶に変える係。',effect:'kanji:water:注',
    line:'勇者が 雨水を器に注いだ！',text:'急須を空に向けたら、雨をそのまま湯呑みに注げた。\nなぜか飲み頃で、しかも香ばしい。スライムが雲の中に茶葉を入れていた。\n空を見上げると、次の雲には「おかわり」と書いてあった。',
    last:'雨天決行のお茶会になった。',hint:'液体を別の容器へ移せる。'},
-  {id:'inherit',letter:'継',title:'勇者の後継者、即日決定。',effect:'kanji:reveal:継',
+  {id:'inherit',letter:'継',reading:'つ',title:'勇者の後継者、即日決定。',effect:'kanji:reveal:継',
    line:'スライムが 勇者の役目を引き継いだ！',text:'勇者の仕事を継げる人を探すと、スライムが履歴書を出した。\n特技は「狭いところを通る」。短所は「革のよろいが着られない」。\n面接の最後には、勇者のほうがスライムの仕事を紹介されていた。',
    last:'明日から草原で、勇者の登場を待つ。',hint:'先代の役目や家業を受け継ぐことができる。'},
-  {id:'connect',letter:'繋',title:'草原に、待ち合わせ場所ができた。',effect:'kanji:link:繋',
-   line:'二人の地図が ぴたりと繋がった！',text:'勇者の地図とスライムの地図を繋げると、間に小さな橋が現れた。\nお互い、ずっと橋の反対側を遠回りして来ていた。\n二人は真ん中に看板を立てた。地名は「次からここで」。',
-   last:'戦いより、待ち合わせが上手くなった。',hint:'離れたものをひと続きにする。'},
-  {id:'row',letter:'漕',title:'草原発、スライム汽船。',effect:'kanji:water:漕',
-   line:'勇者は 草の海を漕ぎ出した！',text:'草が波のように揺れるので、木の枝で試しに漕いでみた。\nスライムを船代わりに、二人で隣の丘まで進めてしまった。\n上陸した瞬間、スライムは「片道切符です」と小さな札を出した。',
-   last:'帰り道は、いつもどおり徒歩。',hint:'オールやペダルを使って、前に進める。'},
-  {id:'swim',letter:'泳',title:'水深ゼロの平泳ぎ。',effect:'kanji:water:泳',
+  {id:'swim',letter:'泳',reading:'およ',title:'水深ゼロの平泳ぎ。',effect:'kanji:water:泳',
    line:'スライムが 草の中を泳ぎ出した！',text:'水のない草原で、スライムは見事な平泳ぎを見せた。\n勇者もまねしたが、靴に草の実がいっぱいついた。\n「最初は水のあるところで練習して」と、スライムに真顔で言われた。',
    last:'陸で初めて水泳の補習が決まった。',hint:'水の中を身体で進める。'},
-  {id:'hurry',letter:'急',title:'最速で、待ち合わせに遅れる。',effect:'kanji:dash:急',
+  {id:'hurry',letter:'急',reading:'いそ',title:'最速で、待ち合わせに遅れる。',effect:'kanji:dash:急',
    line:'二人は 全速力で出発した！',text:'「まだ急げる！」と、二人は反対方向へ全速力で駆けた。\n一周して、同じ場所に同時に戻ってきた。\n今度はどちらも譲り合って、日が暮れるまで一歩も進まなかった。',
    last:'所要時間だけは新記録。',hint:'時間に遅れそうなら、まずどうする？'},
-  {id:'earn',letter:'稼',title:'経験値、時給制。',effect:'kanji:reveal:稼',
+  {id:'earn',letter:'稼',reading:'かせ',title:'経験値、時給制。',effect:'kanji:reveal:稼',
    line:'スライムが 求人票を出した！',text:'「この草原なら経験値を稼げる」と、スライムが求人票をくれた。\n仕事内容は、倒されたふりをするスライムに拍手すること。\n一時間後、勇者はレベルが上がった。拍手のレベルが。',
    last:'拍手のおかげで、手袋がすり切れた。',hint:'働いてお金や点数を得られる。'},
-  {id:'noise',letter:'騒',title:'静かに騒ぐ選手権。',effect:'kanji:spread:騒',
+  {id:'noise',letter:'騒',reading:'さわ',title:'静かに騒ぐ選手権。',effect:'kanji:spread:騒',
    line:'二人は 身ぶりだけで大騒ぎした！',text:'近くの巣で小鳥が眠っていたので、声を出さずに騒げる方法を考えた。\n勇者は旗を振り、スライムは無言で三回転した。\n小鳥は一度だけ目を開け、「もっと大きく動いて」と羽で合図した。',
    last:'審査員が、いちばん目立ちたがりだった。',hint:'声を出したり暴れたりして、にぎやかにできる。'},
-  {id:'guard',letter:'防',title:'防いだのは、雨と気まずさ。',effect:'kanji:shield:防',
+  {id:'guard',letter:'防',reading:'ふせ',title:'防いだのは、雨と気まずさ。',effect:'kanji:shield:防',
    line:'勇者が 盾を傘にした！',text:'最初の一撃に備えた盾へ、ぽつりと雨が落ちた。\n勇者が角度を変えると、勇者とスライムの両方が濡れずに済んだ。\n戦う理由がなくなったので、二人で雨がやむのを待った。',
    last:'盾の初仕事は、雨宿りだった。',hint:'困ったことが起こる前に、食い止められる。'},
-  {id:'scent',letter:'嗅',title:'香りの正体、午前中の草。',effect:'kanji:reveal:嗅',
-   line:'勇者は 鼻を頼りに近づいた！',text:'焼きたてのパンの匂いを嗅げる場所へ、勇者は鼻だけを頼りに進んだ。\nゴールには日なたぼっこ中のスライムと、湿った草が山盛り。\nスライムは小麦色の葉っぱを一枚かざし、「焼いてはないです」と言った。',
-   last:'パン屋には、明日行くことにした。',hint:'鼻でにおいを感じられる。'},
-  {id:'sharpen',letter:'研',title:'剣より言い訳が鋭い。',effect:'kanji:glow:研',
+  {id:'sharpen',letter:'研',reading:'と',title:'剣より言い訳が鋭い。',effect:'kanji:glow:研',
    line:'勇者は 剣をぴかぴかに研いだ！',text:'草原の石で剣を研げると聞き、勇者は長いこと刃を磨いた。\nぴかぴかになった刃に映ったのは、とっくに帰り支度をしたスライム。\n勇者は「これは戦いの準備じゃなくて掃除です」と、かつてない早口で言った。',
-   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'},
-  {id:'weather',letter:'凌',title:'真夏の草原、交代制。',effect:'kanji:shield:凌',
-   line:'二人は 交代で日陰を作った！',text:'とにかく暑い。勇者が盾で日陰を作り、スライムがその下で休んだ。\n交代すると、スライムがたっぷり伸びて勇者ごと日陰に入れてくれた。\nなんとか暑さを凌げたが、待ち時間が長すぎて戦う気にはなれなかった。',
-   last:'魔王城へ向かうのは、涼しくなってから。',hint:'暑さや苦境を、工夫して乗り切れる。'}
+   last:'磨くべきは剣より段取り。',hint:'石を使って刃を鋭くできる。'}
 ].map(ending=>({...ending,word:ending.letter+'げる'}));
 const BY_ID = Object.fromEntries(ENDINGS.map(e => [e.id, e]));
 const byLetter = new Map(ENDINGS.filter(e=>!e.after).map(e=>[e.letter,e]));
@@ -768,11 +752,17 @@ function validate(){
 }
 function begin(){if(!game.battle())return;sound.tap();$('letterInput').value='';$('inputError').textContent='';show('battle',{focus:false});validate();$('letterInput').focus();}
 function openCollection(){if(active==='resolve'||active==='collection')return;sound.tap();collectionReturn=active;show('collection');}
+function renderCommand(target,{letter,reading},prefix='',suffix=''){
+ const ruby=document.createElement('ruby'),rt=document.createElement('rt');
+ rt.textContent=reading;
+ ruby.append(letter,rt);
+ target.replaceChildren(prefix,ruby,'げる',suffix);
+}
 function showResult(result){
  if(!result)return;save();progress();const {choice,fresh}=result,e=choice.ending;
  scene.set('result',e.effect,1);$('scene').setAttribute('aria-label',e.line+' '+e.last);
  $('newBadge').hidden=!fresh;$('endingNumber').textContent=`結果発表　結末 ${String(ENDINGS.indexOf(e)+1).padStart(2,'0')} / ${ENDINGS.length}`;
- $('resultCommand').textContent=`あなたが選んだのは「${choice.word}」`;
+ renderCommand($('resultCommand'),e,'あなたが選んだのは「','」');
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish(e.effect);
@@ -816,7 +806,7 @@ $('executeCommand').addEventListener('click',()=>{
  if(!result.ok){$('inputError').textContent=result.error;return;}
  $('executeCommand').disabled=true;$('letterInput').blur();save();progress();
  const commandLabel=result.word;
- $('chosenWord').textContent=commandLabel;$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
+ renderCommand($('chosenWord'),result.ending);$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
  $('actionLine').textContent=result.ending.line;$('sceneLabel').textContent='その一文字を、選んだ。';
  $('scene').setAttribute('aria-label',result.ending.line);scene.set('resolve',result.ending.effect,0);show('resolve');sound.action();
 });

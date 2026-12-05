@@ -1,6 +1,6 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.6';
-import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.6';
-import {Adventure} from './engine.js?v=1.0.6';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.7';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.7';
+import {Adventure} from './engine.js?v=1.0.7';
 import {Scene} from './scene.js?v=1.0.6';
 import {Sound} from './audio.js?v=1.0.4';
 
@@ -35,11 +35,17 @@ function validate(){
 }
 function begin(){if(!game.battle())return;sound.tap();$('letterInput').value='';$('inputError').textContent='';show('battle',{focus:false});validate();$('letterInput').focus();}
 function openCollection(){if(active==='resolve'||active==='collection')return;sound.tap();collectionReturn=active;show('collection');}
+function renderCommand(target,{letter,reading},prefix='',suffix=''){
+ const ruby=document.createElement('ruby'),rt=document.createElement('rt');
+ rt.textContent=reading;
+ ruby.append(letter,rt);
+ target.replaceChildren(prefix,ruby,'げる',suffix);
+}
 function showResult(result){
  if(!result)return;save();progress();const {choice,fresh}=result,e=choice.ending;
  scene.set('result',e.effect,1);$('scene').setAttribute('aria-label',e.line+' '+e.last);
  $('newBadge').hidden=!fresh;$('endingNumber').textContent=`結果発表　結末 ${String(ENDINGS.indexOf(e)+1).padStart(2,'0')} / ${ENDINGS.length}`;
- $('resultCommand').textContent=`あなたが選んだのは「${choice.word}」`;
+ renderCommand($('resultCommand'),e,'あなたが選んだのは「','」');
  $('endingTitle').textContent=e.title;$('endingStory').textContent=e.text;$('endingLast').textContent=e.last;
  $('progressText').textContent=`見つけた結末 ${game.record.seen.length} / ${ENDINGS.length}`;
  show('result');sound.finish(e.effect);
@@ -83,7 +89,7 @@ $('executeCommand').addEventListener('click',()=>{
  if(!result.ok){$('inputError').textContent=result.error;return;}
  $('executeCommand').disabled=true;$('letterInput').blur();save();progress();
  const commandLabel=result.word;
- $('chosenWord').textContent=commandLabel;$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
+ renderCommand($('chosenWord'),result.ending);$('commandBubble').textContent=commandLabel;$('commandBubble').hidden=false;
  $('actionLine').textContent=result.ending.line;$('sceneLabel').textContent='その一文字を、選んだ。';
  $('scene').setAttribute('aria-label',result.ending.line);scene.set('resolve',result.ending.effect,0);show('resolve');sound.action();
 });
