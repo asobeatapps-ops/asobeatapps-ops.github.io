@@ -1,14 +1,14 @@
-import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js';
-import {readRecord,writeRecord,cleanRecord} from './storage.js';
-import {Adventure} from './engine.js';
-import {Scene} from './scene.js?v=1.0.0';
+import {ENDINGS, BY_ID, parseLetter, shareText} from './endings.js?v=1.0.1';
+import {readRecord,writeRecord,cleanRecord} from './storage.js?v=1.0.1';
+import {Adventure} from './engine.js?v=1.0.1';
+import {Scene} from './scene.js?v=1.0.1';
 import {Sound} from './audio.js?v=1.0.0';
 
 const $=id=>document.getElementById(id);
 const screens=['title','battle','resolve','result','collection'];
 const URL_GAME='https://asobeatapps-ops.github.io/slime_loop/';
 let storage;try{storage=window.localStorage;}catch{}
-const saved=readRecord(storage),game=new Adventure(saved.record),sound=new Sound(),scene=new Scene($('scene'));
+const saved=readRecord(storage),game=new Adventure(saved.record),sound=new Sound(),scene=new Scene($('scene'),{art:{slime:$('slimeArt'),hero:$('heroArt')}});
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let active='title',collectionReturn='title',composing=false,toastTimer,storageWarningShown=false,lastFrame=performance.now();
 scene.reduced=motion.matches;

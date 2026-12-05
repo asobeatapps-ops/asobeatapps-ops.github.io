@@ -54,4 +54,4 @@ npm run portable
 
 描画検証と紹介画像の再生成には開発時だけ `@napi-rs/canvas` が必要です。`npm install` 後に `npm run assets` を実行します。日本語フォントは `SLIME_COVER_FONT` 環境変数で指定できます。
 
-人物・スライム・背景・音楽はベース作品から再利用したアソビートのオリジナル素材です。日本語ドットフォントはDotGothic16で、ライセンスと出典は `assets/fonts/OFL.txt` と `assets/fonts/source.txt` にあります。単体HTML版にもフォントのライセンスを同梱しています。
+背景と音楽はアソビートの素材です。キャラクターは、いらすとやの[スライムのイラスト](https://www.irasutoya.com/2019/09/blog-post_14.html)と[勇者のイラスト](https://www.irasutoya.com/2014/09/blog-post_308.html)を[利用規約](https://www.irasutoya.com/p/terms.html)に沿って使用しています。日本語ドットフォントはDotGothic16で、ライセンスと出典は `assets/fonts/OFL.txt` と `assets/fonts/source.txt` にあります。単体HTML版にもフォントのライセンスを同梱しています。

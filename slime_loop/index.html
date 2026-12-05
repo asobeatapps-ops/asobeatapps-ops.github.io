@@ -11,18 +11,18 @@
   <meta property="og:description" content="「〇げる」に一文字。逃げるだけが、冒険じゃない。21の結末を探そう。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asobeatapps-ops.github.io/slime_loop/">
-  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.0">
+  <meta property="og:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="スライムが現れた 〇げるに一文字を入れて結末を探すゲーム。草原の勇者と緑のスライム。">
+  <meta property="og:image:alt" content="スライムが現れた 〇げるに一文字を入れて結末を探すゲーム。草原の青いスライム。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="スライムが現れた">
   <meta name="twitter:description" content="「〇げる」に一文字。逃げるだけが、冒険じゃない。">
-  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.0">
+  <meta name="twitter:image" content="https://asobeatapps-ops.github.io/slime_loop/assets/ogp.png?v=1.0.1">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=1.0.0">
-  <script type="module" src="js/main.js?v=1.0.0"></script>
+  <script type="module" src="js/main.js?v=1.0.1"></script>
 </head>
 <body>
 <div class="app">
@@ -33,7 +33,9 @@
   <main id="main">
     <div id="sceneShell" class="scene-shell">
       <div class="scene-top"><span id="sceneLabel" class="scene-label">はじまりの草原</span><span id="turnCount" class="scene-turn">経過 0刻</span></div>
-      <canvas id="scene" role="img" aria-label="草原で向かい合う勇者と、ぷるぷるした緑色のスライム"></canvas>
+      <img id="slimeArt" src="assets/slime.webp" alt="" hidden>
+      <img id="heroArt" src="assets/hero.webp" alt="" hidden>
+      <canvas id="scene" role="img" aria-label="草原で向かい合う勇者と、ぷるぷるした青いスライム"></canvas>
       <p id="sceneFallback" class="scene-fallback" hidden>草原で、勇者とスライムが向かい合っています。</p>
       <div id="commandBubble" class="command-bubble" hidden aria-hidden="true"></div>
       <div class="scene-bottom" aria-hidden="true"><span>ゆうしゃ</span><span>スライム</span></div>
@@ -84,7 +86,7 @@
       <div class="collection-tools"><button id="collectionShare" class="text-button" type="button">Xで図鑑の達成度を共有</button><button id="openReset" class="text-button danger-text" type="button">図鑑を最初からにする</button></div>
     </section>
   </main>
-  <footer class="footer"><span>アソビート</span><a href="privacy.html">プライバシーポリシー</a><button id="backTitle" class="footer-button" type="button" hidden>タイトルへ</button></footer>
+  <footer class="footer"><span>アソビート</span><a href="https://www.irasutoya.com/">イラスト：いらすとや</a><a href="privacy.html">プライバシーポリシー</a><button id="backTitle" class="footer-button" type="button" hidden>タイトルへ</button></footer>
 </div>
 <dialog id="completeDialog" class="modal" aria-labelledby="completeTitle"><div class="modal-inner"><p class="celebration" aria-hidden="true">✦ ✦ ✦</p><p class="small-label">すべての結末を発見！</p><h2 id="completeTitle">一文字ぶんの冒険が、<br>こんなにたくさん。</h2><p>全21の結末、発見おめでとうございます！<br>遊んでいただき、ありがとうございました。</p><div class="modal-actions"><button id="completeShare" class="primary" type="button">Xで達成を共有</button><button id="closeComplete" class="secondary" type="button">図鑑を見る</button></div></div></dialog>
 <dialog id="resetDialog" class="modal" aria-labelledby="resetTitle"><div class="modal-inner"><h2 id="resetTitle">図鑑を最初からにしますか？</h2><p>このブラウザで見つけた結末と行動時間を消します。この操作は元に戻せません。</p><div class="modal-actions"><button id="cancelReset" class="primary" type="button">消さずに戻る</button><button id="confirmReset" class="secondary danger-text" type="button">図鑑を消す</button></div></div></dialog>

@@ -4,23 +4,109 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const ink='#172c37';
 export class Scene {
- constructor(canvas,{createSurface}={}){this.canvas=canvas;this.factory=createSurface||((w,h)=>{const out=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):canvas.ownerDocument.createElement('canvas');out.width=w;out.height=h;return out;});try{this.output=canvas.getContext('2d',{alpha:false});this.buffer=this.factory(384,240);this.ctx=this.buffer.getContext('2d',{alpha:false});}catch{this.ctx=null;}this.w=0;this.h=0;this.cssW=0;this.cssH=0;this.phase='title';this.effect='';this.progress=0;this.reduced=false;this.sprites=new Map();this.background=null;}
+ constructor(canvas,{createSurface,art={}}={}){
+  this.canvas=canvas;
+  this.factory=createSurface||((w,h)=>{
+   const surface=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):canvas.ownerDocument.createElement('canvas');
+   surface.width=w;surface.height=h;return surface;
+  });
+  try { this.ctx=canvas.getContext('2d',{alpha:false}); } catch { this.ctx=null; }
+  this.art=art;this.w=0;this.h=0;this.phase='title';this.effect='';this.progress=0;
+  this.reduced=false;this.sprites=new Map();this.background=null;
+ }
 
  set(phase,effect='',progress=0){this.phase=phase;this.effect=effect;this.progress=progress;}
- resize(){if(!this.ctx)return;const box=this.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);if(box.width<1||box.height<1)return;this.cssW=box.width;this.cssH=box.height;const width=384,height=Math.round(box.height/box.width*width);if(width!==this.w||height!==this.h){this.w=width;this.h=height;this.buffer.width=width;this.buffer.height=height;this.background=this.factory(width,height);paintLandscape(this.background.getContext('2d'),width,height);}if(this.canvas.width!==Math.round(box.width*dpr)||this.canvas.height!==Math.round(box.height*dpr)){this.canvas.width=Math.round(box.width*dpr);this.canvas.height=Math.round(box.height*dpr);}this.ctx.imageSmoothingEnabled=false;this.output.setTransform(dpr,0,0,dpr,0,0);this.output.imageSmoothingEnabled=false;}
+ resize(){
+  if(!this.ctx)return;
+  const box=this.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  if(box.width<1||box.height<1)return;
+  const width=384,height=Math.max(1,Math.round(box.height/box.width*width));
+  if(width!==this.w||height!==this.h){
+   this.w=width;this.h=height;
+   this.background=this.factory(width,height);
+   paintLandscape(this.background.getContext('2d'),width,height);
+  }
+  const pixelWidth=Math.round(box.width*dpr),pixelHeight=Math.round(box.height*dpr);
+  if(this.canvas.width!==pixelWidth)this.canvas.width=pixelWidth;
+  if(this.canvas.height!==pixelHeight)this.canvas.height=pixelHeight;
+  this.ctx.setTransform(pixelWidth/width,0,0,pixelHeight/height,0,0);
+ }
  sprite(key,build){if(!this.sprites.has(key))this.sprites.set(key,build());return this.sprites.get(key);}
 
  rect(x,y,w,h,color){this.ctx.fillStyle=color;this.ctx.fillRect(x,y,w,h);}
  round(x,y,w,h,r,color,stroke=ink,lw=3){const c=this.ctx;c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
  text(text,x,y,size=18,color='#f6f2dd',align='center'){const c=this.ctx;c.font=`700 ${size}px RpgDot, monospace`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(text,x,y);}
  line(points,color,width=3){const c=this.ctx;c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();}
- slime(x,y,s=1,mood='normal',rotation=0){
- const c=this.ctx,actor=this.sprite('slime-'+mood,()=>makeSlime(this.factory,mood));c.save();c.translate(Math.round(x),Math.round(y));c.rotate(rotation);c.fillStyle='#102e36';c.fillRect(Math.round(-72*s),0,Math.round(144*s),Math.max(2,Math.round(7*s)));c.drawImage(actor,Math.round(-84*s),Math.round(-126*s),Math.round(168*s),Math.round(147*s));c.restore();
- }
- hero(x,y,s=1,opts={}){
- const c=this.ctx,key='hero-'+Number(!!opts.burn)+Number(!!opts.light)+Number(!!opts.bald)+Number(!!opts.noSword),actor=this.sprite(key,()=>makeHero(this.factory,opts));c.save();c.translate(Math.round(x),Math.round(y));if(opts.rotate)c.rotate(opts.rotate);c.fillStyle='#153d3c';c.fillRect(Math.round(-36*s),0,Math.round(74*s),Math.max(2,Math.round(6*s)));c.drawImage(actor,Math.round(-53*s),Math.round(-145*s),Math.round(106*s),Math.round(150*s));c.restore();
+ illustration(name){
+  const image=this.art[name];
+  return image&&(image.naturalWidth??image.width)>0?image:null;
  }
 
+ shadow(width){
+  const c=this.ctx;
+  c.fillStyle='rgba(12,35,36,.55)';
+  c.beginPath();
+  c.ellipse(0,1,width*.41,Math.max(1,width*.038),0,0,Math.PI*2);
+  c.fill();
+ }
+
+ slime(x,y,s=1,mood='normal',rotation=0){
+  const c=this.ctx,image=this.illustration('slime');
+  c.save();c.translate(x,y);c.rotate(rotation);
+  this.shadow(151*s);
+  if(image){
+   c.imageSmoothingEnabled=true;
+   const width=151*s,height=width*478/673;
+   c.drawImage(image,-width/2,-height,width,height);
+   if(mood==='blush'){
+    for(const side of [-1,1]){
+     c.fillStyle='rgba(255,155,167,.63)';
+     c.beginPath();c.ellipse(side*width*.24,-height*.53,width*.075,height*.043,0,0,Math.PI*2);c.fill();
+    }
+   }
+   if(mood==='sleep'||mood==='soft'){
+    for(const side of [-1,1]){
+     const eye=side*width*.117;
+     c.drawImage(image,32,70,58,48,eye-width*.055,-height*.705,width*.11,height*.105);
+     this.line([[eye-width*.026,-height*.656],[eye,-height*.674],[eye+width*.026,-height*.656]],'#194c60',Math.max(.5,s*2));
+    }
+   }
+   if(mood==='wise'){
+    c.fillStyle='#fff2d2';
+    c.beginPath();c.moveTo(-width*.20,-height*.38);
+    c.quadraticCurveTo(0,-height*.48,width*.20,-height*.38);
+    c.quadraticCurveTo(width*.11,-height*.08,0,height*.025);
+    c.quadraticCurveTo(-width*.11,-height*.08,-width*.20,-height*.38);c.fill();
+   }
+  }else{
+   const fallback=this.sprite('slime-'+mood,()=>makeSlime(this.factory,mood));
+   c.drawImage(fallback,-84*s,-126*s,168*s,147*s);
+  }
+  c.restore();
+ }
+
+ hero(x,y,s=1,opts={}){
+  const c=this.ctx,image=this.illustration('hero');
+  c.save();c.translate(x,y);if(opts.rotate)c.rotate(opts.rotate);
+  this.shadow(81*s);
+  if(image){
+   const height=158*s,width=height*(image.naturalWidth??image.width)/(image.naturalHeight??image.height);
+   c.imageSmoothingEnabled=true;
+   if(opts.burn)c.filter='sepia(.75) brightness(.75)';
+   if(opts.light)c.filter='saturate(.48)';
+   if(opts.noSword){
+    // The raised sword is in the top right of the mirrored artwork.
+    c.beginPath();c.rect(-width/2,-height,width*.57,height);c.rect(width*.07,-height*.68,width*.43,height*.68);c.clip();
+   }
+   c.drawImage(image,-width/2,-height,width,height);
+   c.filter='none';
+  }else{
+   const key='hero-'+Number(!!opts.burn)+Number(!!opts.light)+Number(!!opts.bald)+Number(!!opts.noSword);
+   const fallback=this.sprite(key,()=>makeHero(this.factory,opts));
+   c.drawImage(fallback,-53*s,-145*s,106*s,150*s);
+  }
+  c.restore();
+ }
  heart(x,y,s){const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#f589a8';c.beginPath();c.moveTo(0,7);c.bezierCurveTo(-20,-5,-10,-19,0,-10);c.bezierCurveTo(11,-19,20,-4,0,7);c.fill();c.restore();}
  star(x,y,s,color='#f3d56d'){const c=this.ctx;c.save();c.translate(x,y);c.fillStyle=color;c.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.3:s,a=i*Math.PI/4;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();c.restore();}
  plant(x,y,s,tall=false){const c=this.ctx;this.line([[x,y],[x+s*4,y-s*(tall?150:65)]],tall?'#4c7862':'#73b881',tall?12*s:4*s);for(let i=0;i<(tall?5:3);i++){const yy=y-s*(20+i*(tall?25:18)),side=i%2?-1:1;c.fillStyle=tall?'#438d72':'#97cc7b';c.beginPath();c.ellipse(x+side*17*s,yy,25*s,10*s,side*.6,0,Math.PI*2);c.fill();}}
@@ -31,6 +117,7 @@ export class Scene {
  c.save();c.fillStyle='#15283e';c.fillRect(0,0,w,h);
  const bend=effect==='bend'?p:0;
  c.save();if(bend){c.translate(w*.5,h*.5);c.rotate(Math.sin(p*2.3)*.14*p);c.translate(-w*.5,-h*.5);}
+ c.imageSmoothingEnabled=false;
  c.drawImage(this.background,0,0);
  let hx=w*.29,sx=w*.7,hy=ground,sy=ground,hs=u,ss=u,rot=0,mood='normal';const hero={};
  if(!p&&!this.reduced)ss*=1+Math.sin(t*2.7)*.025;
@@ -67,6 +154,5 @@ export class Scene {
  // Small corner details belong to the landscape, without decorative English UI.
  this.rect(12,12,18,3,'#8ab39d');this.rect(12,12,3,18,'#8ab39d');this.rect(w-30,12,18,3,'#8ab39d');this.rect(w-15,12,3,18,'#8ab39d');
  c.restore();
- this.output.drawImage(this.buffer,0,0,this.cssW,this.cssH);
  }
 }

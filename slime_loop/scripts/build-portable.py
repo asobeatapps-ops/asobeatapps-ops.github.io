@@ -21,6 +21,9 @@ html=re.sub(r'<link rel="stylesheet" href="style.css[^\"]*">','<style>\n'+css+'\
 html=re.sub(r'  <script type="module" src="js/main.js[^\"]*"></script>\n','',html)
 icon=base64.b64encode((root/'assets/icon.svg').read_bytes()).decode()
 html=html.replace('href="assets/icon.svg"',f'href="data:image/svg+xml;base64,{icon}"')
+for asset in ('slime','hero'):
+ image=base64.b64encode((root/'assets'/f'{asset}.webp').read_bytes()).decode()
+ html=html.replace(f'src="assets/{asset}.webp"',f'src="data:image/webp;base64,{image}"')
 html=html.replace('</body>','<script>\n'+script+'\n</script>\n</body>')
 (out/'スライムが現れた.html').write_text(html)
 privacy=(root/'privacy.html').read_text().replace('href="index.html"','href="スライムが現れた.html"')
